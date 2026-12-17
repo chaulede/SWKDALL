@@ -2186,22 +2186,30 @@
     }
     .kids-group-bar {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .kids-group-bar::-webkit-scrollbar {
+      display: none;
     }
     .kids-grp-btn {
       border: 2px solid #A7F3D0;
       background: #FFFFFF;
       color: #065F46;
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.85rem;
+      padding: 5px 11px;
+      font-size: 0.78rem;
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 2px 0 #A7F3D0;
       transition: all 0.14s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .kids-grp-btn.active {
       background: #10B981;
@@ -11850,8 +11858,7 @@
 
     function speakKidsTarget(rate = 0.75) {
       if (!kidsQuizTarget) return;
-      const ws = KIDS_WORD_SENT_DB[kidsQuizTarget.c];
-      speak(ws ? `${kidsQuizTarget.c}。${ws.word}` : kidsQuizTarget.c, rate);
+      speak(kidsQuizTarget.c, rate);
     }
 
     function nextKidsQuizRound() {
@@ -11873,7 +11880,7 @@
           <span class="kids-char" style="font-size:3.2rem;">${toScript(o.c)}</span>
         </button>
       `).join('');
-      setTimeout(() => speak(ws ? `${target.c}。${ws.word}` : target.c, 0.75), 250);
+      setTimeout(() => speak(target.c, 0.75), 250);
     }
 
     function checkKidsQuiz(btn, chosen) {
@@ -11882,11 +11889,9 @@
         btn.classList.add('correct');
         addFlower(1);
         playCelebrate();
-        const ws = KIDS_WORD_SENT_DB[chosen];
         document.getElementById('kids-quiz-fb').textContent = isZh
-          ? toScript(`🎉 答对啦！【${toScript(chosen)}】${ws ? ' · ' + toScript(ws.word) + '：' + toScript(ws.sentence) : ''}`)
-          : `🎉 Great job! 【${toScript(chosen)}】${ws ? ' · ' + toScript(ws.word) + ': ' + toScript(ws.sentence) : ''}`;
-        speak(getKidsSpeechText(chosen), 0.8);
+          ? toScript(`🎉 答对啦！【${toScript(chosen)}】`)
+          : `🎉 Great job! 【${toScript(chosen)}】`;
       } else {
         btn.classList.add('wrong');
         playErrorTone();
@@ -11895,6 +11900,58 @@
           : 'Try again!';
         setTimeout(() => btn.classList.remove('wrong'), 450);
       }
+    }
+
+    let kidsWhoSpeakTimer = null;
+    function stopKidsWhoSpeech() {
+      if (kidsWhoSpeakTimer) {
+        clearTimeout(kidsWhoSpeakTimer);
+        kidsWhoSpeakTimer = null;
+      }
+      if (typeof window.speechSynthesis !== 'undefined') {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function speakKidsWhoFour(rate = 0.8) {
+      if (!state.audioOn || !kidsWhoCards || !kidsWhoCards.length) return;
+      if (typeof window.speechSynthesis === 'undefined') return;
+      stopKidsWhoSpeech();
+      const chars = kidsWhoCards.slice();
+      let idx = 0;
+      const playNext = () => {
+        if (idx >= chars.length) {
+          kidsWhoSpeakTimer = null;
+          return;
+        }
+        const ch = chars[idx++];
+        const utter = new SpeechSynthesisUtterance(toScript(ch));
+        utter.lang = state.trad ? 'zh-TW' : 'zh-CN';
+        utter.rate = rate;
+        utter.pitch = 1.05;
+        if (typeof zhVoice !== 'undefined' && zhVoice) {
+          utter.voice = zhVoice;
+        } else {
+          const voices = window.speechSynthesis.getVoices();
+          const fallbackVoice = voices.find(v => /zh|cmn/i.test(v.lang)) || voices.find(v => /chinese/i.test(v.name));
+          if (fallbackVoice) utter.voice = fallbackVoice;
+        }
+        let advanced = false;
+        const scheduleNext = () => {
+          if (advanced) return;
+          advanced = true;
+          if (idx < chars.length) {
+            kidsWhoSpeakTimer = setTimeout(playNext, 260);
+          } else {
+            kidsWhoSpeakTimer = null;
+          }
+        };
+        utter.onend = scheduleNext;
+        utter.onerror = scheduleNext;
+        kidsWhoSpeakTimer = setTimeout(scheduleNext, 1300);
+        window.speechSynthesis.speak(utter);
+      };
+      playNext();
     }
 
     function startKidsWhoGame() {
@@ -11909,7 +11966,7 @@
       document.getElementById('kids-who-fb').textContent = '';
 
       document.getElementById('kids-who-cards-row').innerHTML = picked.map(it => `
-        <div class="who-card" onclick="speak('${it.c}', 0.75)">
+        <div class="who-card" onclick="speak('${it.c}', 0.8)">
           <span style="font-size:1.4rem; line-height:1;">${it.e}</span>
           <span class="who-py">${it.p}</span>
           <span class="who-char" style="font-size:3.4rem;">${toScript(it.c)}</span>
@@ -11917,9 +11974,10 @@
       `).join('');
 
       document.getElementById('kids-who-controls').innerHTML = `
+        <button class="tool-pill active-amber" onclick="speakKidsWhoFour(0.8)">${isZh ? toScript('🔊 重读 4 个字') : '🔊 Read 4 Chars'}</button>
         <button class="tool-pill active-sky" onclick="hideKidsWhoCard()">${isZh ? toScript('👀 藏起一个！') : '👀 Hide One!'}</button>
       `;
-      speak(kidsWhoCards.join('，'), 0.75);
+      setTimeout(() => speakKidsWhoFour(0.8), 150);
     }
 
     function hideKidsWhoCard() {
@@ -11942,7 +12000,9 @@
       }).join('');
 
       const pool = shuffle(kidsWhoCards);
-      document.getElementById('kids-who-controls').innerHTML = pool.map(c => `
+      document.getElementById('kids-who-controls').innerHTML = `
+        <button class="tool-pill active-amber" onclick="speakKidsWhoFour(0.8)">${isZh ? toScript('🔊 重读 4 个字') : '🔊 Read 4 Chars'}</button>
+      ` + pool.map(c => `
         <button class="kids-quiz-opt" style="padding:10px 14px; min-width:86px;" onclick="checkKidsWhoGuess(this, '${c}')">
           <span class="kids-py">${getCharPinyin(c)}</span>
           <span class="kids-char" style="font-size:2.4rem;">${toScript(c)}</span>
@@ -11956,10 +12016,9 @@
         btn.classList.add('correct');
         addFlower(1);
         playCelebrate();
-        const ws = KIDS_WORD_SENT_DB[chosen];
         document.getElementById('kids-who-fb').textContent = isZh
-          ? toScript(`🎉 猜对啦！【${toScript(chosen)}】${ws ? ' · ' + toScript(ws.word) + '：' + toScript(ws.sentence) : ''}`)
-          : `🎉 Great! 【${toScript(chosen)}】${ws ? ' · ' + toScript(ws.word) + ': ' + toScript(ws.sentence) : ''}`;
+          ? toScript(`🎉 猜对啦！【${toScript(chosen)}】`)
+          : `🎉 Great! 【${toScript(chosen)}】`;
         document.getElementById('kids-who-cards-row').innerHTML = kidsWhoCards.map(c => `
           <div class="who-card ${c === chosen ? 'correct' : ''}" style="${c === chosen ? 'border-color:#10B981; background:#D1FAE5;' : ''}">
             <span class="who-py">${getCharPinyin(c)}</span>
@@ -11967,9 +12026,9 @@
           </div>
         `).join('');
         document.getElementById('kids-who-controls').innerHTML = `
+          <button class="tool-pill active-amber" onclick="speakKidsWhoFour(0.8)">${isZh ? toScript('🔊 重读 4 个字') : '🔊 Read 4 Chars'}</button>
           <button class="tool-pill active-sky" onclick="startKidsWhoGame()">${isZh ? toScript('🔄 再玩一轮') : '🔄 Again'}</button>
         `;
-        speak(getKidsSpeechText(chosen), 0.8);
       } else {
         btn.classList.add('wrong');
         playErrorTone();
