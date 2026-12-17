@@ -1670,12 +1670,41 @@
       flex-direction: column;
       gap: 2px;
     }
+    .who-card {
+      width: 132px;
+      height: 158px;
+      padding: 10px 6px;
+      gap: 4px;
+      flex-direction: column;
+    }
     .who-py {
+      display: block !important;
       font-family: var(--font-ui);
-      font-size: 1.05rem;
-      font-weight: 800;
+      font-size: 1.35rem;
+      font-weight: 900;
       color: var(--sky-blue);
+      line-height: 1.1;
+      letter-spacing: 0.5px;
+    }
+    body.hide-pinyin .who-py {
+      display: none !important;
+    }
+    .who-char {
+      font-size: 4.6rem;
       line-height: 1;
+    }
+    #who-controls .tile-btn {
+      width: 96px !important;
+      height: 102px !important;
+      padding: 6px !important;
+    }
+    #who-controls .tile-btn .py-t {
+      font-size: 1.05rem !important;
+      margin-bottom: 4px !important;
+      color: var(--sky-blue) !important;
+    }
+    #who-controls .tile-btn .py-ruby {
+      font-size: 2.6rem !important;
     }
     .quiz-opt-card {
       display: inline-flex;
@@ -1704,6 +1733,578 @@
       margin-bottom: 1px;
     }
 
+  
+    /* 专注力数字方阵 & 第七册成语库逐字拼音样式 */
+    #focus-target-char {
+      width: auto !important;
+      min-width: 38px;
+      height: auto !important;
+      min-height: 38px;
+      padding: 2px 6px;
+      line-height: 1.05;
+    }
+    #focus-target-char .py-t {
+      font-size: 0.62rem;
+    }
+    .b7-idiom-pill {
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 2px;
+      padding: 10px 8px;
+      min-height: 60px;
+    }
+    .b7-idiom-pill .py-ruby {
+      margin: 0 1px;
+    }
+    .b7-idiom-pill .py-t {
+      font-size: 0.72rem;
+      color: #BE123C;
+      margin-bottom: 2px;
+    }
+    .m-cell {
+      padding: 4px 2px;
+    }
+    .m-cell .py-ruby {
+      margin: 0;
+    }
+    .m-cell .py-t {
+      font-size: 0.68rem;
+      margin-bottom: 2px;
+    }
+
+  
+    /* 第七册 第6个标签：闯关挑战 (同音字挑错 & 部首配对) */
+    .b7-nav-tabs {
+      grid-template-columns: repeat(6, 1fr) !important;
+    }
+    @media (max-width: 960px) { .b7-nav-tabs { grid-template-columns: repeat(3, 1fr) !important; } }
+    @media (max-width: 560px) { .b7-nav-tabs { grid-template-columns: repeat(2, 1fr) !important; } }
+    .b7-tab.active[data-b7tab="games"] {
+      background: #0D9488; border-color: #0F766E; color: #fff; box-shadow: 0 4px 0 #115E59;
+    }
+    .b7-game-card {
+      background: #FFFFFF;
+      border: 3px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 22px 20px;
+      max-width: 760px;
+      margin: 0 auto 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+    .b7-game-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      color: var(--ink-main);
+    }
+    .b7-game-sub {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-bottom: 16px;
+    }
+    .b7-game-opts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 540px;
+      margin: 14px auto;
+    }
+    @media (max-width: 520px) {
+      .b7-game-opts { grid-template-columns: 1fr; }
+    }
+    .b7-opt-btn {
+      background: #FFFDF9;
+      border: 3px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 14px 12px;
+      font-family: var(--font-kaiti);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--ink-main);
+      cursor: pointer;
+      box-shadow: 0 5px 0 #CBD5E1;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .b7-opt-btn:hover { transform: translateY(-2px); border-color: var(--sky-blue); }
+    .b7-opt-btn.correct { background: var(--mint-bg); border-color: var(--mint-green); color: #065F46; box-shadow: 0 5px 0 var(--mint-green); }
+    .b7-opt-btn.wrong { background: var(--coral-bg); border-color: var(--coral-red); color: #BE123C; animation: shake 0.35s ease; }
+    .b7-feedback-box {
+      min-height: 28px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin: 10px 0 14px;
+      color: #0F766E;
+    }
+    .b7-rad-target {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      width: auto;
+      height: 72px;
+      padding: 0 22px;
+      border-radius: 20px;
+      background: var(--mint-bg);
+      border: 3px solid var(--mint-green);
+      font-family: var(--font-kaiti);
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: #065F46;
+      margin: 0 auto 8px;
+      white-space: nowrap;
+    }
+
+  
+    /* 第七册清爽双语锚点卡片样式 (字族字 / 同音字 / 多音字) */
+    .b7-fam-item-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .b7-fam-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .b7-fam-item:hover {
+      border-color: var(--sky-blue);
+      background: var(--sky-bg);
+    }
+    .b7-fam-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .b7-fam-char {
+      font-family: var(--font-kaiti);
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--ink-main);
+      line-height: 1;
+    }
+    .b7-fam-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+    }
+    .b7-fam-py {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #2563EB;
+    }
+    .b7-fam-anchor {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    .b7-fam-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-align: right;
+    }
+    .b7-fam-word-top {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+    .b7-fam-word-en {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748B;
+    }
+    .b7-more-btn {
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #475569;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .b7-more-btn:hover {
+      border-color: var(--sky-blue);
+      color: var(--sky-blue);
+    }
+    .b7-more-drawer {
+      display: none;
+      background: #EFF6FF;
+      border: 1.5px dashed #93C5FD;
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1E3A8A;
+      text-align: left;
+    }
+    .b7-more-drawer.open {
+      display: block;
+    }
+    body.hide-pinyin .b7-fam-py,
+    body.hide-pinyin .b7-poly-py {
+      visibility: hidden;
+    }
+    .b7-poly-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      cursor: pointer;
+    }
+    .b7-poly-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .b7-poly-py {
+      color: #B45309;
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+    .b7-poly-right {
+      text-align: right;
+      line-height: 1.25;
+    }
+    .b7-poly-word {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #1E293B;
+    }
+    .b7-poly-en {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #92400E;
+    }
+
+  
+    /* 第七册成语库：核心精选双语卡片样式 */
+    .b7-idiom-filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .b7-idiom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .b7-idiom-pill.core {
+      background: #FFF1F2;
+      border: 2.5px solid #FB7185;
+      box-shadow: 0 4px 0 #FDA4AF;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 10px;
+      min-height: 98px;
+    }
+    .b7-idiom-chars {
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 1px;
+    }
+    .b7-idiom-en {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #9F1239;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .b7-idiom-zh {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748B;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+  
+    /* 紧凑型顶部工具栏与按钮样式，节省页面垂直空间 */
+    header {
+      padding: 5px 12px;
+      gap: 6px;
+    }
+    .cube {
+      width: 26px;
+      height: 26px;
+      font-size: 1rem;
+      border-radius: 7px;
+    }
+    .brand-text h1 {
+      font-size: 0.92rem;
+    }
+    .top-tools {
+      gap: 4px;
+    }
+    .tool-pill,
+    .flower-badge,
+    .monster-box-btn {
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      border-width: 1.5px;
+      gap: 3px;
+    }
+    .book-shelf-bar {
+      padding: 5px 12px;
+      gap: 5px;
+    }
+    .book-shelf-label {
+      font-size: 0.76rem;
+    }
+    .book-pill {
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      border-width: 1.5px;
+      box-shadow: 0 2px 0 #E5DEC9;
+    }
+    .book-pill.active {
+      box-shadow: 0 2px 0 #9F1239;
+    }
+    .book-pill.b7-pill.active {
+      box-shadow: 0 2px 0 #5B21B6;
+    }
+    .tone-legend {
+      padding: 2px 12px;
+      gap: 10px;
+      font-size: 0.7rem;
+    }
+    .lesson-bar {
+      margin: 6px auto 0;
+      padding: 0 14px;
+      gap: 6px;
+    }
+    #select-lesson-label {
+      font-size: 0.78rem !important;
+    }
+    .lesson-chips {
+      gap: 5px;
+    }
+    .lesson-chip {
+      padding: 3px 9px;
+      border-radius: 11px;
+      border-width: 1.5px;
+      box-shadow: 0 2px 0 #E5DEC9;
+    }
+    .lesson-chip.active {
+      box-shadow: 0 2px 0 #B45309;
+    }
+    .lesson-chip .l-main {
+      font-size: 0.76rem;
+    }
+    .lesson-chip .l-sub {
+      font-size: 0.62rem;
+    }
+    .nav-tabs {
+      margin: 8px auto 0;
+      padding: 0 14px;
+      gap: 6px;
+    }
+    .nav-tab {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      border-radius: 13px;
+      border-width: 2px;
+      gap: 5px;
+      box-shadow: 0 2px 0 var(--border-soft);
+    }
+    .nav-tab.active[data-tab="cards"] { box-shadow: 0 2px 0 #1E40AF; }
+    .nav-tab.active[data-tab="builder"] { box-shadow: 0 2px 0 #047857; }
+    .nav-tab.active[data-tab="reading"] { box-shadow: 0 2px 0 #5B21B6; }
+    .nav-tab.active[data-tab="focus"] { box-shadow: 0 2px 0 #B45309; }
+    .nav-tab.active[data-tab="games"] { box-shadow: 0 2px 0 #BE123C; }
+    .b7-nav-tabs {
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .b7-tab {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      border-radius: 13px;
+      border-width: 2px;
+      box-shadow: 0 2px 0 var(--border-soft);
+    }
+    main {
+      padding: 10px 16px 36px;
+    }
+
+  
+    /* ==========================================================================
+       🧒 Kids Starter 儿童启蒙专区样式
+       ========================================================================== */
+    .book-pill.kids-pill {
+      border-color: #34D399;
+      color: #065F46;
+      background: #ECFDF5;
+    }
+    .book-pill.kids-pill.active {
+      background: #10B981;
+      border-color: #059669;
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 #047857;
+    }
+    #kids-container {
+      display: none;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 16px 40px;
+    }
+    #kids-container.active {
+      display: block;
+      animation: fadeScale 0.22s ease;
+    }
+    .kids-group-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .kids-grp-btn {
+      border: 2px solid #A7F3D0;
+      background: #FFFFFF;
+      color: #065F46;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #A7F3D0;
+      transition: all 0.14s ease;
+    }
+    .kids-grp-btn.active {
+      background: #10B981;
+      border-color: #059669;
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 #047857;
+    }
+    .kids-mode-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kids-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    .kids-card {
+      background: #FFFFFF;
+      border: 3px solid #E2E8F0;
+      border-radius: 22px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #E2E8F0;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .kids-card:hover {
+      transform: translateY(-3px);
+      border-color: #10B981;
+    }
+    .kids-emoji {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+    .kids-py {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #2563EB;
+    }
+    body.hide-pinyin .kids-py {
+      visibility: hidden;
+    }
+    .kids-char {
+      font-family: var(--font-kaiti);
+      font-size: 4rem;
+      font-weight: 900;
+      color: #1E293B;
+      line-height: 1.05;
+    }
+    .kids-en {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #065F46;
+    }
+    .kids-tip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748B;
+      background: #F8FAFC;
+      border-radius: 10px;
+      padding: 3px 8px;
+      margin-top: 2px;
+    }
+    .kids-quiz-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 3px solid #A7F3D0;
+      border-radius: 28px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+    .kids-quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 440px;
+      margin: 16px auto 12px;
+    }
+    .kids-quiz-opt {
+      background: #F8FAFC;
+      border: 3px solid #CBD5E1;
+      border-radius: 20px;
+      padding: 16px 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #CBD5E1;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .kids-quiz-opt:hover { border-color: #10B981; transform: translateY(-2px); }
+    .kids-quiz-opt.correct { background: #D1FAE5; border-color: #10B981; box-shadow: 0 4px 0 #059669; }
+    .kids-quiz-opt.wrong { background: #FFE4E6; border-color: #F43F5E; animation: shake 0.3s ease; }
+
   </style>
 </head>
 <body class="tone-colors-on">
@@ -1731,6 +2332,7 @@
       <button id="btn-script" class="tool-pill" onclick="toggleScript()">🀄 简体</button>
       <button id="btn-tones" class="tool-pill active-purple" onclick="toggleToneColors()"></button>
       <button id="btn-pinyin" class="tool-pill active-sky" onclick="togglePinyin()"></button>
+      <button id="btn-audio" class="tool-pill active-sky" onclick="toggleAudio()"></button>
       <button id="btn-pure" class="tool-pill" onclick="togglePureCards()"></button>
       <button id="btn-print" class="tool-pill active-amber" onclick="printLessonCards()"></button>
       <div class="flower-badge">
@@ -1752,6 +2354,7 @@
     <button class="book-pill" data-book="5" onclick="selectBook(5)">Book 5 (41–50)</button>
     <button class="book-pill" data-book="6" onclick="selectBook(6)">Book 6 (51–60)</button>
     <button class="book-pill b7-pill" data-book="7" onclick="selectBook(7)">Book 7 (Review)</button>
+    <button class="book-pill kids-pill" data-book="0" onclick="selectBook(0)">🧒 Kids (90)</button>
   </div>
 
 
@@ -1912,6 +2515,7 @@
       <button class="b7-tab" data-b7tab="homophones" onclick="switchB7Tab('homophones')" id="b7-tab-homophones">🎧 3. Homophones</button>
       <button class="b7-tab" data-b7tab="polyphones" onclick="switchB7Tab('polyphones')" id="b7-tab-polyphones">🔄 4. Polyphones</button>
       <button class="b7-tab" data-b7tab="idioms" onclick="switchB7Tab('idioms')" id="b7-tab-idioms">📜 5. Idioms (184)</button>
+      <button class="b7-tab" data-b7tab="games" onclick="switchB7Tab('games')" id="b7-tab-games">🎮 6. Games</button>
     </nav>
     <section id="b7-panel-families" class="b7-panel active">
       <input type="text" class="b7-search" id="b7-search-fam" placeholder="🔍 Search base char, family char, or word..." oninput="renderB7Families()" />
@@ -1927,11 +2531,97 @@
       <div class="b7-grid" id="b7-polyphones-grid"></div>
     </section>
     <section id="b7-panel-idioms" class="b7-panel">
-      <input type="text" class="b7-search" id="b7-search-idiom" placeholder="🔍 Search idiom (e.g., 春暖花开)..." oninput="renderB7Idioms()" />
+      <div class="b7-idiom-filter-bar">
+        <button class="tool-pill active-amber" id="b7-idiom-btn-core" onclick="setB7IdiomFilter('core')">⭐ Core Idioms (56)</button>
+        <button class="tool-pill" id="b7-idiom-btn-all" onclick="setB7IdiomFilter('all')">📜 All Idioms (176)</button>
+      </div>
+      <input type="text" class="b7-search" id="b7-search-idiom" placeholder="🔍 Search idiom or English (e.g., 春暖花开 / spring)..." oninput="renderB7Idioms()" />
       <div class="b7-idiom-grid" id="b7-idioms-grid"></div>
+    </section>
+    <section id="b7-panel-games" class="b7-panel">
+      <div style="display:flex; gap:10px; justify-content:center; margin-bottom:16px; flex-wrap:wrap;">
+        <button class="action-pill btn-coral" id="b7-btn-mode-homo" onclick="setB7GameMode('homo')">🤪 同音字挑错</button>
+        <button class="action-pill btn-mint" id="b7-btn-mode-rad" onclick="setB7GameMode('rad')">🧱 部首配对</button>
+      </div>
+
+      <!-- 游戏一：同音字挑错 -->
+      <div id="b7-game-homo" class="b7-game-card">
+        <div class="b7-game-title" id="b7-homo-title">🤪 哪一个是正确的词组？</div>
+        <div class="b7-game-sub" id="b7-homo-sub">看清部首和意思，别被同音字骗到哦！</div>
+        <div style="font-size:1.3rem; font-weight:900; color:var(--grape-purple); margin-bottom:6px;" id="b7-homo-hint"></div>
+        <div class="b7-game-opts" id="b7-homo-opts"></div>
+        <div class="b7-feedback-box" id="b7-homo-fb"></div>
+        <button class="tool-pill active-sky" onclick="nextB7HomoRound()" id="b7-homo-next">🔄 下一题</button>
+      </div>
+
+      <!-- 游戏二：部首配对闯关 -->
+      <div id="b7-game-rad" class="b7-game-card" style="display:none;">
+        <div class="b7-game-title" id="b7-rad-title">🧱 找到属于这个部首的汉字！</div>
+        <div class="b7-game-sub" id="b7-rad-sub">看看偏旁代表的含义，选出正确的好朋友</div>
+        <div class="b7-rad-target" id="b7-rad-target">氵</div>
+        <div style="font-size:0.95rem; font-weight:800; color:#047857; margin-bottom:8px;" id="b7-rad-meaning"></div>
+        <div class="b7-game-opts" id="b7-rad-opts"></div>
+        <div class="b7-feedback-box" id="b7-rad-fb"></div>
+        <button class="tool-pill active-amber" onclick="nextB7RadRound()" id="b7-rad-next">🔄 下一题</button>
+      </div>
     </section>
   </div>
 
+
+  
+  <!-- 🧒 儿童启蒙专区 (Kids Starter: 4 Groups · 36 Core Pictographs & Daily Hanzi) -->
+  <div id="kids-container">
+    <div class="kids-group-bar" id="kids-group-bar"></div>
+    <div class="kids-mode-bar" style="flex-wrap:wrap;">
+      <button class="tool-pill active-sky" id="kids-mode-cards" onclick="setKidsMode('cards')">🎨 1. Hanzi</button>
+      <button class="tool-pill" id="kids-mode-reading" onclick="setKidsMode('reading')">📖 2. Reading</button>
+      <button class="tool-pill" id="kids-mode-grid" onclick="setKidsMode('grid')">🔍 3. Grid</button>
+      <button class="tool-pill" id="kids-mode-quiz" onclick="setKidsMode('quiz')">🎪 4. Games</button>
+    </div>
+
+    <!-- 1. Cards -->
+    <div id="kids-cards-view">
+      <div class="kids-grid" id="kids-grid"></div>
+    </div>
+
+    <!-- 2. Reading (Simple word + sentence from KIDS_WORD_SENT_DB) -->
+    <div id="kids-reading-view" style="display:none;">
+      <div id="kids-reading-list" style="max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+
+    <!-- 3. Focus Grid (No pinyin on grid, pure character recognition) -->
+    <div id="kids-grid-view" style="display:none;">
+      <div class="guide-bar-wrap">
+        <div class="guide-banner" style="padding:5px 16px;">
+          <span style="display:inline-flex; align-items:center; gap:6px; color:#92400E;">
+            <span id="kids-focus-label">🎯 Find:</span>
+            <span class="focus-glyph-box" id="kids-focus-target" style="width:36px; height:36px; font-size:1.6rem; border-radius:8px;">日</span>
+          </span>
+          <span style="font-weight:900;">
+            <span id="kids-focus-found-lbl">Found:</span>
+            <span id="kids-focus-found" style="color:var(--coral-red);">0</span> / <span id="kids-focus-total">6</span>
+          </span>
+          <button class="tool-pill active-amber" id="kids-focus-next" onclick="initKidsFocusGrid()">🔄 Next</button>
+        </div>
+      </div>
+      <div class="matrix-board" id="kids-matrix-board" style="max-width:620px; grid-template-columns:repeat(6, 1fr);"></div>
+    </div>
+
+    <!-- 4. Games (Listen & Pick) -->
+    <div id="kids-quiz-view" style="display:none;">
+      <div class="kids-quiz-box">
+        <div id="kids-quiz-title" style="font-size:1.25rem; font-weight:900; color:#065F46; margin-bottom:10px;">👂 Listen &amp; Pick the Character!</div>
+        <div style="display:flex; gap:10px; justify-content:center; margin-bottom:10px;">
+          <button class="tool-pill active-amber" onclick="speakKidsTarget(0.5)">🐢 0.5x</button>
+          <button class="tool-pill active-sky" onclick="speakKidsTarget(0.8)">🔊 0.8x</button>
+        </div>
+        <div id="kids-quiz-clue" style="font-size:1rem; font-weight:800; color:#475569; margin-bottom:6px;"></div>
+        <div class="kids-quiz-opts" id="kids-quiz-opts"></div>
+        <div id="kids-quiz-fb" style="min-height:26px; font-weight:900; color:#059669; margin:8px 0;"></div>
+        <button class="tool-pill active-sky" id="kids-quiz-next" onclick="nextKidsQuizRound()">🔄 Next</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ======================================================================
        弹窗 1：仿截图风格“每日一字”精准笔顺动画与交互描红卡片 (Hanzi Writer)
@@ -2021,6 +2711,8 @@
         toneBtnOff: '🎨 Tones: OFF',
         pinyinBtnOn: '🔤 Pinyin: ON',
         pinyinBtnOff: '🔤 Pinyin: OFF',
+        audioBtnOn: '🔊 Audio: ON',
+        audioBtnOff: '🔇 Audio: OFF',
         pureBtnOn: '🃏 Pure: ON',
         pureBtnOff: '🃏 Pure: OFF',
         printBtn: '🖨️ Print',
@@ -2093,6 +2785,8 @@
         toneBtnOff: '🎨 四声: 关',
         pinyinBtnOn: '🔤 拼音: 开',
         pinyinBtnOff: '🔤 拼音: 关',
+        audioBtnOn: '🔊 朗读: 开',
+        audioBtnOff: '🔇 朗读: 关',
         pureBtnOn: '🃏 纯字卡: 开',
         pureBtnOff: '🃏 纯字卡: 关',
         printBtn: '🖨️ 打印',
@@ -2163,7 +2857,7 @@
        ========================================================================== */
     const S2T_MAP = {"书": "書", "习": "習", "云": "雲", "亲": "親", "仅": "僅", "从": "從", "们": "們", "优": "優", "会": "會", "传": "傳", "体": "體", "侧": "側", "儿": "兒", "两": "兩", "关": "關", "兴": "興", "养": "養", "兽": "獸", "农": "農", "准": "準", "几": "幾", "划": "劃", "别": "別", "制": "製", "动": "動", "劳": "勞", "单": "單", "卫": "衛", "厂": "廠", "历": "歷", "压": "壓", "厌": "厭", "双": "雙", "发": "發", "变": "變", "叠": "疊", "叶": "葉", "号": "號", "听": "聽", "启": "啟", "呜": "嗚", "响": "響", "问": "問", "团": "團", "园": "園", "围": "圍", "国": "國", "图": "圖", "圆": "圓", "圣": "聖", "场": "場", "坏": "壞", "块": "塊", "坚": "堅", "垫": "墊", "声": "聲", "处": "處", "备": "備", "复": "複", "够": "夠", "头": "頭", "夸": "誇", "夹": "夾", "奖": "獎", "妈": "媽", "婴": "嬰", "孙": "孫", "学": "學", "宁": "寧", "实": "實", "宠": "寵", "审": "審", "宫": "宮", "宽": "寬", "宾": "賓", "对": "對", "寻": "尋", "导": "導", "寿": "壽", "将": "將", "尔": "爾", "尘": "塵", "尝": "嘗", "尽": "盡", "层": "層", "属": "屬", "岁": "歲", "岂": "豈", "岗": "崗", "岛": "島", "岭": "嶺", "币": "幣", "帅": "帥", "师": "師", "帐": "帳", "带": "帶", "干": "幹", "并": "並", "广": "廣", "庄": "莊", "庆": "慶", "库": "庫", "应": "應", "庙": "廟", "废": "廢", "开": "開", "异": "異", "弃": "棄", "张": "張", "弥": "彌", "弯": "彎", "弹": "彈", "强": "強", "归": "歸", "当": "當", "录": "錄", "彻": "徹", "征": "徵", "后": "後", "忆": "憶", "忧": "憂", "怀": "懷", "态": "態", "总": "總", "恋": "戀", "恒": "恆", "恶": "惡", "恼": "惱", "悬": "懸", "悯": "憫", "惊": "驚", "惧": "懼", "惨": "慘", "惯": "慣", "爱": "愛", "愿": "願", "懒": "懶", "戏": "戲", "战": "戰", "户": "戶", "扑": "撲", "执": "執", "扩": "擴", "扫": "掃", "扬": "揚", "扰": "擾", "抚": "撫", "抛": "拋", "抢": "搶", "护": "護", "报": "報", "担": "擔", "拟": "擬", "拥": "擁", "拦": "攔", "拧": "擰", "拨": "撥", "择": "擇", "挂": "掛", "举": "舉", "挟": "挾", "损": "損", "捡": "撿", "换": "換", "携": "攜", "摄": "攝", "摆": "擺", "摇": "搖", "摊": "攤", "撑": "撐", "敌": "敵", "敛": "斂", "数": "數", "斗": "鬥", "断": "斷", "无": "無", "旧": "舊", "时": "時", "旷": "曠", "显": "顯", "晒": "曬", "晓": "曉", "暂": "暫", "术": "術", "机": "機", "杀": "殺", "杂": "雜", "权": "權", "条": "條", "来": "來", "杨": "楊", "杰": "傑", "极": "極", "构": "構", "枢": "樞", "枪": "槍", "枫": "楓", "标": "標", "栋": "棟", "栏": "欄", "树": "樹", "样": "樣", "档": "檔", "桥": "橋", "梦": "夢", "检": "檢", "楼": "樓", "横": "橫", "樱": "櫻", "欢": "歡", "欧": "歐", "残": "殘", "毁": "毀", "毕": "畢", "气": "氣", "汇": "匯", "汉": "漢", "汤": "湯", "沟": "溝", "没": "沒", "泪": "淚", "泽": "澤", "洁": "潔", "浅": "淺", "测": "測", "济": "濟", "浏": "瀏", "浑": "渾", "浓": "濃", "涂": "塗", "涌": "湧", "涛": "濤", "涨": "漲", "渐": "漸", "渔": "漁", "渗": "滲", "温": "溫", "游": "遊", "湾": "灣", "满": "滿", "滥": "濫", "滨": "濱", "滩": "灘", "潜": "潛", "湿": "濕", "灭": "滅", "灯": "燈", "灵": "靈", "灾": "災", "灿": "燦", "炉": "爐", "点": "點", "炼": "煉", "烂": "爛", "烦": "煩", "烧": "燒", "热": "熱", "爷": "爺", "牵": "牽", "牺": "犧", "状": "狀", "犹": "猶", "独": "獨", "狭": "狹", "狮": "獅", "狱": "獄", "猎": "獵", "猫": "貓", "献": "獻", "环": "環", "现": "現", "产": "產", "电": "電", "画": "畫", "畅": "暢", "疗": "療", "疯": "瘋", "盐": "鹽", "监": "監", "盖": "蓋", "盗": "盜", "盘": "盤", "着": "著", "睁": "睜", "矫": "矯", "矿": "礦", "码": "碼", "砖": "磚", "础": "礎", "硕": "碩", "确": "確", "礼": "禮", "离": "離", "种": "種", "积": "積", "称": "稱", "税": "稅", "稳": "穩", "穷": "窮", "竖": "豎", "竞": "競", "笔": "筆", "简": "簡", "篮": "籃", "类": "類", "粮": "糧", "紧": "緊", "红": "紅", "约": "約", "级": "級", "纪": "紀", "纯": "純", "纳": "納", "纵": "縱", "纷": "紛", "纸": "紙", "纹": "紋", "纺": "紡", "纽": "紐", "线": "線", "练": "練", "组": "組", "细": "細", "织": "織", "终": "終", "绍": "紹", "经": "經", "结": "結", "绕": "繞", "绘": "繪", "给": "給", "绝": "絕", "统": "統", "继": "繼", "绩": "績", "绪": "緒", "续": "續", "维": "維", "绵": "綿", "综": "綜", "绿": "綠", "缓": "緩", "编": "編", "缘": "緣", "缝": "縫", "缩": "縮", "网": "網", "罗": "羅", "罚": "罰", "罢": "罷", "耻": "恥", "职": "職", "联": "聯", "聪": "聰", "肤": "膚", "胜": "勝", "胡": "鬍", "脉": "脈", "脏": "臟", "脑": "腦", "脚": "腳", "脱": "脫", "脸": "臉", "肠": "腸", "艰": "艱", "艺": "藝", "节": "節", "苍": "蒼", "苏": "蘇", "范": "範", "荣": "榮", "药": "藥", "获": "獲", "华": "華", "蓝": "藍", "虑": "慮", "虚": "虛", "虫": "蟲", "虽": "雖", "虾": "蝦", "蚁": "蟻", "蜡": "蠟", "补": "補", "袭": "襲", "装": "裝", "裤": "褲", "见": "見", "观": "觀", "规": "規", "视": "視", "览": "覽", "觉": "覺", "触": "觸", "誉": "譽", "计": "計", "订": "訂", "认": "認", "讨": "討", "让": "讓", "训": "訓", "议": "議", "讯": "訊", "记": "記", "讲": "講", "许": "許", "论": "論", "设": "設", "访": "訪", "证": "證", "评": "評", "识": "識", "诉": "訴", "词": "詞", "译": "譯", "试": "試", "诗": "詩", "诚": "誠", "话": "話", "诞": "誕", "询": "詢", "该": "該", "详": "詳", "语": "語", "误": "誤", "说": "說", "请": "請", "诸": "諸", "读": "讀", "课": "課", "谁": "誰", "调": "調", "谅": "諒", "谈": "談", "谋": "謀", "谓": "謂", "谜": "謎", "谢": "謝", "谨": "謹", "谱": "譜", "贝": "貝", "贞": "貞", "负": "負", "贡": "貢", "财": "財", "责": "責", "贤": "賢", "败": "敗", "货": "貨", "质": "質", "贪": "貪", "贫": "貧", "购": "購", "贯": "貫", "贱": "賤", "贴": "貼", "贵": "貴", "贷": "貸", "贸": "貿", "费": "費", "贺": "賀", "贼": "賊", "资": "資", "赏": "賞", "赐": "賜", "赔": "賠", "赖": "賴", "赚": "賺", "赛": "賽", "赞": "讚", "赠": "贈", "赢": "贏", "赶": "趕", "趋": "趨", "跃": "躍", "迹": "跡", "车": "車", "轨": "軌", "转": "轉", "轮": "輪", "软": "軟", "轰": "轟", "轻": "輕", "载": "載", "较": "較", "辅": "輔", "辆": "輛", "辈": "輩", "辉": "輝", "输": "輸", "辞": "辭", "辩": "辯", "边": "邊", "达": "達", "迁": "遷", "过": "過", "迈": "邁", "运": "運", "还": "還", "这": "這", "进": "進", "远": "遠", "违": "違", "连": "連", "迟": "遲", "选": "選", "逊": "遜", "递": "遞", "遗": "遺", "遥": "遙", "邮": "郵", "邻": "鄰", "郑": "鄭", "采": "採", "释": "釋", "里": "裡", "针": "針", "钓": "釣", "钟": "鐘", "钢": "鋼", "钦": "欽", "钱": "錢", "钻": "鑽", "铁": "鐵", "铃": "鈴", "铅": "鉛", "铜": "銅", "银": "銀", "铺": "鋪", "链": "鏈", "销": "銷", "锁": "鎖", "锅": "鍋", "锋": "鋒", "错": "錯", "锦": "錦", "键": "鍵", "镇": "鎮", "镜": "鏡", "长": "長", "门": "門", "闪": "閃", "闭": "閉", "闯": "闖", "闲": "閒", "间": "間", "闷": "悶", "闹": "鬧", "闻": "聞", "阀": "閥", "阁": "閣", "阅": "閱", "队": "隊", "阳": "陽", "阴": "陰", "阵": "陣", "阶": "階", "际": "際", "陆": "陸", "陈": "陳", "随": "隨", "隐": "隱", "难": "難", "雾": "霧", "静": "靜", "页": "頁", "顶": "頂", "项": "項", "顺": "順", "须": "須", "顽": "頑", "顾": "顧", "顿": "頓", "颁": "頒", "颂": "頌", "预": "預", "领": "領", "颇": "頗", "频": "頻", "颗": "顆", "题": "題", "颜": "顏", "额": "額", "风": "風", "飘": "飄", "飞": "飛", "饭": "飯", "饮": "飲", "饰": "飾", "饱": "飽", "饲": "飼", "饼": "餅", "馆": "館", "马": "馬", "驱": "驅", "驰": "馳", "驳": "駁", "驻": "駐", "驾": "駕", "骂": "罵", "骄": "驕", "验": "驗", "骑": "騎", "骗": "騙", "骚": "騷", "骤": "驟", "髪": "髮", "鱼": "魚", "鲁": "魯", "鲜": "鮮", "鸟": "鳥", "鸡": "雞", "鸣": "鳴", "鸭": "鴨", "鹅": "鵝", "鹤": "鶴", "鹰": "鷹", "麦": "麥", "黄": "黃", "齐": "齊", "齿": "齒", "龄": "齡", "龙": "龍", "龟": "龜", "苹": "蘋", "个": "個", "宝": "寶"};
 
-    const CHAR_PINYIN_MAP = {"人": "rén", "口": "kǒu", "大": "dà", "中": "zhōng", "小": "xiǎo", "哭": "kū", "笑": "xiào", "一": "yī", "上": "shàng", "下": "xià", "爸": "bà", "妈": "mā", "天": "tiān", "太": "tài", "月": "yuè", "二": "èr", "地": "dì", "阳": "yáng", "亮": "liàng", "星": "xīng", "云": "yún", "火": "huǒ", "水": "shuǐ", "三": "sān", "土": "tǔ", "山": "shān", "石": "shí", "木": "mù", "我": "wǒ", "好": "hǎo", "有": "yǒu", "田": "tián", "牛": "niú", "羊": "yáng", "聪": "cōng", "耳": "ěr", "目": "mù", "心": "xīn", "和": "hé", "四": "sì", "明": "míng", "头": "tóu", "眉": "méi", "鼻": "bí", "手": "shǒu", "花": "huā", "树": "shù", "五": "wǔ", "草": "cǎo", "叶": "yè", "日": "rì", "风": "fēng", "雨": "yǔ", "的": "de", "孩": "hái", "六": "liù", "白": "bái", "红": "hóng", "是": "shì", "家": "jiā", "多": "duō", "唱": "chàng", "子": "zǐ", "七": "qī", "爱": "ài", "爷": "yé", "奶": "nǎi", "少": "shǎo", "歌": "gē", "不": "bù", "朋": "péng", "八": "bā", "宝": "bǎo", "在": "zài", "学": "xué", "书": "shū", "游": "yóu", "友": "yǒu", "儿": "ér", "九": "jiǔ", "贝": "bèi", "生": "shēng", "习": "xí", "看": "kàn", "戏": "xì", "字": "zì", "气": "qì", "十": "shí", "会": "huì", "见": "jiàn", "早": "zǎo", "雪": "xuě", "鸡": "jī", "绿": "lǜ", "黄": "huáng", "青": "qīng", "鱼": "yú", "做": "zuò", "飞": "fēi", "跑": "pǎo", "要": "yào", "吃": "chī", "鸟": "niǎo", "他": "tā", "们": "men", "春": "chūn", "夏": "xià", "秋": "qiū", "冬": "dōng", "季": "jì", "都": "dōu", "个": "gè", "狗": "gǒu", "猫": "māo", "蓝": "lán", "落": "luò", "真": "zhēn", "开": "kāi", "说": "shuō", "也": "yě", "马": "mǎ", "米": "mǐ", "哥": "gē", "姐": "jiě", "来": "lái", "黑": "hēi", "去": "qù", "出": "chū", "跳": "tiào", "着": "zhe", "了": "le", "你": "nǐ", "又": "yòu", "弟": "dì", "妹": "mèi", "东": "dōng", "就": "jiù", "还": "hái", "快": "kuài", "得": "de", "西": "xī", "乐": "lè", "到": "dào", "起": "qǐ", "玩": "wán", "捉": "zhuō", "迷": "mí", "球": "qiú", "很": "hěn", "高": "gāo", "鸭": "yā", "哈": "hā", "方": "fāng", "爬": "pá", "藏": "cáng", "兴": "xìng", "向": "xiàng", "对": "duì", "能": "néng", "叫": "jiào", "变": "biàn", "问": "wèn", "成": "chéng", "再": "zài", "急": "jí", "教": "jiāo", "门": "mén", "只": "zhī", "回": "huí", "公": "gōng", "打": "dǎ", "兔": "tù", "请": "qǐng", "过": "guò", "吗": "ma", "泳": "yǒng", "虫": "chóng", "把": "bǎ", "驮": "tuó", "鹅": "é", "河": "hé", "礼": "lǐ", "背": "bēi", "拿": "ná", "里": "lǐ", "后": "hòu", "谢": "xiè", "边": "biān", "貌": "mào", "班": "bān", "幼": "yòu", "园": "yuán", "照": "zhào", "婆": "pó", "甜": "tián", "梦": "mèng", "老": "lǎo", "盒": "hé", "尺": "chǐ", "刀": "dāo", "时": "shí", "正": "zhèng", "文": "wén", "具": "jù", "笔": "bǐ", "画": "huà", "长": "cháng", "放": "fàng", "用": "yòng", "总": "zǒng", "尾": "wěi", "巴": "bā", "玉": "yù", "尖": "jiān", "竹": "zhú", "苗": "miáo", "听": "tīng", "话": "huà", "猴": "hóu", "猩": "xīng", "给": "gěi", "进": "jìn", "告": "gào", "电": "diàn", "诉": "sù", "念": "niàn", "饭": "fàn", "乖": "guāi", "想": "xiǎng", "面": "miàn", "住": "zhù", "前": "qián", "从": "cóng", "同": "tóng", "没": "méi", "送": "sòng", "果": "guǒ", "工": "gōng", "厂": "chǎng", "产": "chǎn", "动": "dòng", "关": "guān", "找": "zhǎo", "按": "àn", "年": "nián", "节": "jié", "桃": "táo", "荷": "hé", "菊": "jú", "梅": "méi", "冷": "lěng", "它": "tā", "怕": "pà", "躲": "duǒ", "勇": "yǒng", "敢": "gǎn", "堆": "duī", "仗": "zhàng", "柳": "liǔ", "农": "nóng", "民": "mín", "伯": "bó", "种": "zhòng", "最": "zuì", "片": "piàn", "吹": "chuī", "浇": "jiāo", "燕": "yàn", "睡": "shuì", "醒": "xǐng", "蛙": "wā", "呱": "guā", "南": "nán", "椅": "yǐ", "坐": "zuò", "身": "shēn", "吧": "ba", "桌": "zhuō", "布": "bù", "抱": "bào", "摔": "shuāi", "声": "shēng", "谁": "shuí", "呢": "ne", "认": "rèn", "原": "yuán", "痛": "tòng", "喊": "hǎn", "狼": "láng", "啦": "la", "赶": "gǎn", "救": "jiù", "假": "jiǎ", "掉": "diào", "路": "lù", "碰": "pèng", "哪": "nǎ", "呀": "ya", "两": "liǎng", "逃": "táo", "走": "zǒu", "她": "tā", "点": "diǎn", "音": "yīn", "可": "kě", "伸": "shēn", "缝": "fèng", "夹": "jiā", "根": "gēn", "棍": "gùn", "丢": "diū", "灰": "huī", "萝": "luó", "卜": "bo", "熟": "shú", "拔": "bá", "拉": "lā", "鼠": "shǔ", "咕": "gū", "咚": "dōng", "倒": "dǎo", "抬": "tái", "晚": "wǎn", "左": "zuǒ", "右": "yòu", "怎": "zěn", "么": "me", "办": "bàn", "知": "zhī", "道": "dào", "午": "wǔ", "这": "zhè", "座": "zuò", "洞": "dòng", "什": "shén", "害": "hài", "付": "fù", "顶": "dǐng", "角": "jiǎo", "死": "sǐ", "扑": "pū", "期": "qī", "带": "dài", "分": "fēn", "清": "qīng", "今": "jīn", "昨": "zuó", "光": "guāng", "阴": "yīn", "错": "cuò", "指": "zhǐ", "拇": "mǔ", "食": "shí", "无": "wú", "名": "míng", "加": "jiā", "共": "gòng", "事": "shì", "帮": "bāng", "饿": "è", "肚": "dù", "狮": "shī", "觉": "jiào", "毛": "máo", "求": "qiú", "等": "děng", "香": "xiāng", "肉": "ròu", "张": "zhāng", "网": "wǎng", "咬": "yǎo", "力": "lì", "啊": "a", "牙": "yá", "嘴": "zuǐ", "漂": "piào", "胡": "hú", "虎": "hǔ", "贴": "tiē", "才": "cái", "数": "shǔ", "更": "gèng", "朵": "duǒ", "纸": "zhǐ", "圆": "yuán", "圈": "quān", "亲": "qīn", "脸": "liǎn", "眼": "yǎn", "睛": "jīng", "接": "jiē", "外": "wài", "笨": "bèn", "以": "yǐ", "自": "zì", "己": "jǐ", "慢": "màn", "难": "nán", "练": "liàn", "每": "měi", "颗": "kē", "样": "yàng", "因": "yīn", "为": "wèi", "离": "lí", "近": "jìn", "象": "xiàng", "船": "chuán", "闪": "shǎn", "金": "jīn", "美": "měi", "丽": "lì", "当": "dāng", "扇": "shàn", "满": "mǎn", "干": "gān", "朝": "cháo", "熊": "xióng", "娃": "wá", "汽": "qì", "车": "chē", "北": "běi", "京": "jīng", "往": "wǎng", "呜": "wū", "鹿": "lù", "森": "sēn", "林": "lín", "采": "cǎi", "蘑": "mó", "菇": "gu", "篮": "lán", "直": "zhí", "摸": "mō", "苔": "tái", "所": "suǒ", "科": "kē", "灯": "dēng", "应": "yīng", "该": "gāi", "题": "tí", "停": "tíng", "而": "ér", "窗": "chuāng", "刚": "gāng", "撞": "zhuàng", "比": "bǐ", "记": "jì", "串": "chuàn", "被": "bèi", "够": "gòu", "命": "mìng", "颈": "jǐng", "定": "dìng", "吓": "xià", "啄": "zhuó", "破": "pò", "湖": "hú", "棵": "kē", "瓜": "guā", "透": "tòu", "腿": "tuǐ", "狐": "hú", "狸": "lí", "跟": "gēn", "粗": "cū", "竿": "gān", "钓": "diào", "甩": "shuǎi", "钩": "gōu", "忘": "wàng", "装": "zhuāng", "饵": "ěr", "算": "suàn", "桶": "tǒng", "坏": "huài", "忙": "máng", "洗": "xǐ", "忽": "hū", "然": "rán", "全": "quán", "条": "tiáo", "怪": "guài", "物": "wù", "猪": "zhū", "影": "yǐng", "信": "xìn", "呼": "hū", "结": "jié", "冰": "bīng", "枝": "zhī", "发": "fā", "抖": "dǒu", "暖": "nuǎn", "屋": "wū", "法": "fǎ", "件": "jiàn", "于": "yú", "松": "sōng", "帽": "mào", "戴": "dài", "热": "rè", "候": "hòu", "劳": "láo", "流": "liú", "汗": "hàn", "凉": "liáng", "别": "bié", "整": "zhěng", "盖": "gài", "怜": "lián", "窝": "wō", "病": "bìng", "受": "shòu", "羽": "yǔ", "望": "wàng", "骑": "qí", "行": "xíng", "远": "yuǎn", "经": "jīng", "旁": "páng", "婶": "shěn", "呵": "hē", "稀": "xī", "奇": "qí", "祝": "zhù", "贺": "hè", "哟": "yo", "脑": "nǎo", "呆": "dāi", "床": "chuáng", "闹": "nào", "钟": "zhōng", "拨": "bō", "准": "zhǔn", "备": "bèi", "其": "qí", "实": "shí", "轻": "qīng", "响": "xiǎng", "迟": "chí", "已": "yǐ", "叠": "dié", "包": "bāo", "碗": "wǎn", "写": "xiě", "冒": "mào", "您": "nín", "晴": "qíng", "情": "qíng", "蜻": "qīng", "鲭": "qīng", "芭": "bā", "笆": "bā", "疤": "bā", "忠": "zhōng", "肿": "zhǒng", "仲": "zhòng", "腥": "xīng", "惺": "xīng", "码": "mǎ", "玛": "mǎ", "蚂": "mǎ", "骂": "mà", "洋": "yáng", "养": "yǎng", "氧": "yǎng", "痒": "yǎng", "咪": "mī", "谜": "mí", "麋": "mí", "芳": "fāng", "房": "fáng", "防": "fáng", "仿": "fǎng", "纺": "fǎng", "访": "fǎng", "拥": "yōng", "踊": "yǒng", "涌": "yǒng", "蛹": "yǒng", "芬": "fēn", "纷": "fēn", "吩": "fēn", "粉": "fěn", "份": "fèn", "苞": "bāo", "胞": "bāo", "雹": "báo", "饱": "bǎo", "拄": "zhǔ", "柱": "zhù", "注": "zhù", "驻": "zhù", "蛀": "zhù", "叮": "dīng", "盯": "dīng", "钉": "dīng", "订": "dìng", "姑": "gū", "估": "gū", "故": "gù", "固": "gù", "飘": "piāo", "瓢": "piáo", "瞟": "piǎo", "蝴": "hú", "糊": "hú", "葫": "hú", "瑚": "hú", "喝": "hē", "站": "zhàn", "推": "tuī", "擦": "cā", "读": "dú", "识": "shí", "累": "lèi", "短": "duǎn", "矮": "ǎi", "新": "xīn", "旧": "jiù", "母": "mǔ", "男": "nán", "女": "nǚ", "校": "xiào", "桥": "qiáo", "菜": "cài", "脚": "jiǎo", "衣": "yī", "镜": "jìng", "伞": "sǎn"};
+    const CHAR_PINYIN_MAP = {"人": "rén", "口": "kǒu", "大": "dà", "中": "zhōng", "小": "xiǎo", "哭": "kū", "笑": "xiào", "一": "yī", "上": "shàng", "下": "xià", "爸": "bà", "妈": "mā", "天": "tiān", "太": "tài", "月": "yuè", "二": "èr", "地": "dì", "阳": "yáng", "亮": "liàng", "星": "xīng", "云": "yún", "火": "huǒ", "水": "shuǐ", "三": "sān", "土": "tǔ", "山": "shān", "石": "shí", "木": "mù", "我": "wǒ", "好": "hǎo", "有": "yǒu", "田": "tián", "牛": "niú", "羊": "yáng", "聪": "cōng", "耳": "ěr", "目": "mù", "心": "xīn", "和": "hé", "四": "sì", "明": "míng", "头": "tóu", "眉": "méi", "鼻": "bí", "手": "shǒu", "花": "huā", "树": "shù", "五": "wǔ", "草": "cǎo", "叶": "yè", "日": "rì", "风": "fēng", "雨": "yǔ", "的": "de", "孩": "hái", "六": "liù", "白": "bái", "红": "hóng", "是": "shì", "家": "jiā", "多": "duō", "唱": "chàng", "子": "zǐ", "七": "qī", "爱": "ài", "爷": "yé", "奶": "nǎi", "少": "shǎo", "歌": "gē", "不": "bù", "朋": "péng", "八": "bā", "宝": "bǎo", "在": "zài", "学": "xué", "书": "shū", "游": "yóu", "友": "yǒu", "儿": "ér", "九": "jiǔ", "贝": "bèi", "生": "shēng", "习": "xí", "看": "kàn", "戏": "xì", "字": "zì", "气": "qì", "十": "shí", "会": "huì", "见": "jiàn", "早": "zǎo", "雪": "xuě", "鸡": "jī", "绿": "lǜ", "黄": "huáng", "青": "qīng", "鱼": "yú", "做": "zuò", "飞": "fēi", "跑": "pǎo", "要": "yào", "吃": "chī", "鸟": "niǎo", "他": "tā", "们": "men", "春": "chūn", "夏": "xià", "秋": "qiū", "冬": "dōng", "季": "jì", "都": "dōu", "个": "gè", "狗": "gǒu", "猫": "māo", "蓝": "lán", "落": "luò", "真": "zhēn", "开": "kāi", "说": "shuō", "也": "yě", "马": "mǎ", "米": "mǐ", "哥": "gē", "姐": "jiě", "来": "lái", "黑": "hēi", "去": "qù", "出": "chū", "跳": "tiào", "着": "zhe", "了": "le", "你": "nǐ", "又": "yòu", "弟": "dì", "妹": "mèi", "东": "dōng", "就": "jiù", "还": "hái", "快": "kuài", "得": "de", "西": "xī", "乐": "lè", "到": "dào", "起": "qǐ", "玩": "wán", "捉": "zhuō", "迷": "mí", "球": "qiú", "很": "hěn", "高": "gāo", "鸭": "yā", "哈": "hā", "方": "fāng", "爬": "pá", "藏": "cáng", "兴": "xìng", "向": "xiàng", "对": "duì", "能": "néng", "叫": "jiào", "变": "biàn", "问": "wèn", "成": "chéng", "再": "zài", "急": "jí", "教": "jiāo", "门": "mén", "只": "zhī", "回": "huí", "公": "gōng", "打": "dǎ", "兔": "tù", "请": "qǐng", "过": "guò", "吗": "ma", "泳": "yǒng", "虫": "chóng", "把": "bǎ", "驮": "tuó", "鹅": "é", "河": "hé", "礼": "lǐ", "背": "bēi", "拿": "ná", "里": "lǐ", "后": "hòu", "谢": "xiè", "边": "biān", "貌": "mào", "班": "bān", "幼": "yòu", "园": "yuán", "照": "zhào", "婆": "pó", "甜": "tián", "梦": "mèng", "老": "lǎo", "盒": "hé", "尺": "chǐ", "刀": "dāo", "时": "shí", "正": "zhèng", "文": "wén", "具": "jù", "笔": "bǐ", "画": "huà", "长": "cháng", "放": "fàng", "用": "yòng", "总": "zǒng", "尾": "wěi", "巴": "bā", "玉": "yù", "尖": "jiān", "竹": "zhú", "苗": "miáo", "听": "tīng", "话": "huà", "猴": "hóu", "猩": "xīng", "给": "gěi", "进": "jìn", "告": "gào", "电": "diàn", "诉": "sù", "念": "niàn", "饭": "fàn", "乖": "guāi", "想": "xiǎng", "面": "miàn", "住": "zhù", "前": "qián", "从": "cóng", "同": "tóng", "没": "méi", "送": "sòng", "果": "guǒ", "工": "gōng", "厂": "chǎng", "产": "chǎn", "动": "dòng", "关": "guān", "找": "zhǎo", "按": "àn", "年": "nián", "节": "jié", "桃": "táo", "荷": "hé", "菊": "jú", "梅": "méi", "冷": "lěng", "它": "tā", "怕": "pà", "躲": "duǒ", "勇": "yǒng", "敢": "gǎn", "堆": "duī", "仗": "zhàng", "柳": "liǔ", "农": "nóng", "民": "mín", "伯": "bó", "种": "zhòng", "最": "zuì", "片": "piàn", "吹": "chuī", "浇": "jiāo", "燕": "yàn", "睡": "shuì", "醒": "xǐng", "蛙": "wā", "呱": "guā", "南": "nán", "椅": "yǐ", "坐": "zuò", "身": "shēn", "吧": "ba", "桌": "zhuō", "布": "bù", "抱": "bào", "摔": "shuāi", "声": "shēng", "谁": "shuí", "呢": "ne", "认": "rèn", "原": "yuán", "痛": "tòng", "喊": "hǎn", "狼": "láng", "啦": "la", "赶": "gǎn", "救": "jiù", "假": "jiǎ", "掉": "diào", "路": "lù", "碰": "pèng", "哪": "nǎ", "呀": "ya", "两": "liǎng", "逃": "táo", "走": "zǒu", "她": "tā", "点": "diǎn", "音": "yīn", "可": "kě", "伸": "shēn", "缝": "fèng", "夹": "jiā", "根": "gēn", "棍": "gùn", "丢": "diū", "灰": "huī", "萝": "luó", "卜": "bo", "熟": "shú", "拔": "bá", "拉": "lā", "鼠": "shǔ", "咕": "gū", "咚": "dōng", "倒": "dǎo", "抬": "tái", "晚": "wǎn", "左": "zuǒ", "右": "yòu", "怎": "zěn", "么": "me", "办": "bàn", "知": "zhī", "道": "dào", "午": "wǔ", "这": "zhè", "座": "zuò", "洞": "dòng", "什": "shén", "害": "hài", "付": "fù", "顶": "dǐng", "角": "jiǎo", "死": "sǐ", "扑": "pū", "期": "qī", "带": "dài", "分": "fēn", "清": "qīng", "今": "jīn", "昨": "zuó", "光": "guāng", "阴": "yīn", "错": "cuò", "指": "zhǐ", "拇": "mǔ", "食": "shí", "无": "wú", "名": "míng", "加": "jiā", "共": "gòng", "事": "shì", "帮": "bāng", "饿": "è", "肚": "dù", "狮": "shī", "觉": "jiào", "毛": "máo", "求": "qiú", "等": "děng", "香": "xiāng", "肉": "ròu", "张": "zhāng", "网": "wǎng", "咬": "yǎo", "力": "lì", "啊": "a", "牙": "yá", "嘴": "zuǐ", "漂": "piào", "胡": "hú", "虎": "hǔ", "贴": "tiē", "才": "cái", "数": "shǔ", "更": "gèng", "朵": "duǒ", "纸": "zhǐ", "圆": "yuán", "圈": "quān", "亲": "qīn", "脸": "liǎn", "眼": "yǎn", "睛": "jīng", "接": "jiē", "外": "wài", "笨": "bèn", "以": "yǐ", "自": "zì", "己": "jǐ", "慢": "màn", "难": "nán", "练": "liàn", "每": "měi", "颗": "kē", "样": "yàng", "因": "yīn", "为": "wèi", "离": "lí", "近": "jìn", "象": "xiàng", "船": "chuán", "闪": "shǎn", "金": "jīn", "美": "měi", "丽": "lì", "当": "dāng", "扇": "shàn", "满": "mǎn", "干": "gān", "朝": "cháo", "熊": "xióng", "娃": "wá", "汽": "qì", "车": "chē", "北": "běi", "京": "jīng", "往": "wǎng", "呜": "wū", "鹿": "lù", "森": "sēn", "林": "lín", "采": "cǎi", "蘑": "mó", "菇": "gu", "篮": "lán", "直": "zhí", "摸": "mō", "苔": "tái", "所": "suǒ", "科": "kē", "灯": "dēng", "应": "yīng", "该": "gāi", "题": "tí", "停": "tíng", "而": "ér", "窗": "chuāng", "刚": "gāng", "撞": "zhuàng", "比": "bǐ", "记": "jì", "串": "chuàn", "被": "bèi", "够": "gòu", "命": "mìng", "颈": "jǐng", "定": "dìng", "吓": "xià", "啄": "zhuó", "破": "pò", "湖": "hú", "棵": "kē", "瓜": "guā", "透": "tòu", "腿": "tuǐ", "狐": "hú", "狸": "lí", "跟": "gēn", "粗": "cū", "竿": "gān", "钓": "diào", "甩": "shuǎi", "钩": "gōu", "忘": "wàng", "装": "zhuāng", "饵": "ěr", "算": "suàn", "桶": "tǒng", "坏": "huài", "忙": "máng", "洗": "xǐ", "忽": "hū", "然": "rán", "全": "quán", "条": "tiáo", "怪": "guài", "物": "wù", "猪": "zhū", "影": "yǐng", "信": "xìn", "呼": "hū", "结": "jié", "冰": "bīng", "枝": "zhī", "发": "fā", "抖": "dǒu", "暖": "nuǎn", "屋": "wū", "法": "fǎ", "件": "jiàn", "于": "yú", "松": "sōng", "帽": "mào", "戴": "dài", "热": "rè", "候": "hòu", "劳": "láo", "流": "liú", "汗": "hàn", "凉": "liáng", "别": "bié", "整": "zhěng", "盖": "gài", "怜": "lián", "窝": "wō", "病": "bìng", "受": "shòu", "羽": "yǔ", "望": "wàng", "骑": "qí", "行": "xíng", "远": "yuǎn", "经": "jīng", "旁": "páng", "婶": "shěn", "呵": "hē", "稀": "xī", "奇": "qí", "祝": "zhù", "贺": "hè", "哟": "yo", "脑": "nǎo", "呆": "dāi", "床": "chuáng", "闹": "nào", "钟": "zhōng", "拨": "bō", "准": "zhǔn", "备": "bèi", "其": "qí", "实": "shí", "轻": "qīng", "响": "xiǎng", "迟": "chí", "已": "yǐ", "叠": "dié", "包": "bāo", "碗": "wǎn", "写": "xiě", "冒": "mào", "您": "nín", "晴": "qíng", "情": "qíng", "蜻": "qīng", "鲭": "qīng", "芭": "bā", "笆": "bā", "疤": "bā", "忠": "zhōng", "肿": "zhǒng", "仲": "zhòng", "腥": "xīng", "惺": "xīng", "码": "mǎ", "玛": "mǎ", "蚂": "mǎ", "骂": "mà", "洋": "yáng", "养": "yǎng", "氧": "yǎng", "痒": "yǎng", "咪": "mī", "谜": "mí", "麋": "mí", "芳": "fāng", "房": "fáng", "防": "fáng", "仿": "fǎng", "纺": "fǎng", "访": "fǎng", "拥": "yōng", "踊": "yǒng", "涌": "yǒng", "蛹": "yǒng", "芬": "fēn", "纷": "fēn", "吩": "fēn", "粉": "fěn", "份": "fèn", "苞": "bāo", "胞": "bāo", "雹": "báo", "饱": "bǎo", "拄": "zhǔ", "柱": "zhù", "注": "zhù", "驻": "zhù", "蛀": "zhù", "叮": "dīng", "盯": "dīng", "钉": "dīng", "订": "dìng", "姑": "gū", "估": "gū", "故": "gù", "固": "gù", "飘": "piāo", "瓢": "piáo", "瞟": "piǎo", "蝴": "hú", "糊": "hú", "葫": "hú", "瑚": "hú", "喝": "hē", "站": "zhàn", "推": "tuī", "擦": "cā", "读": "dú", "识": "shí", "累": "lèi", "短": "duǎn", "矮": "ǎi", "新": "xīn", "旧": "jiù", "母": "mǔ", "男": "nán", "女": "nǚ", "校": "xiào", "桥": "qiáo", "菜": "cài", "脚": "jiǎo", "衣": "yī", "镜": "jìng", "伞": "sǎn", "丝": "sī", "之": "zhī", "作": "zuò", "入": "rù", "双": "shuāng", "师": "shī", "平": "píng", "措": "cuò", "海": "hǎi", "疾": "jí", "第": "dì", "纹": "wén"};
 
     function getCharPinyin(ch) {
       return CHAR_PINYIN_MAP[ch] || '';
@@ -9218,175 +9912,266 @@
 
     // 第七册：总复习、部首、同音字、多音字与184条成语数据
     const B7_WORD_FAMILIES = [
-      { base: '青', py: 'qīng', items: [
-        { c: '清', p: 'qīng', w: '清水、清早、清风' },
-        { c: '晴', p: 'qíng', w: '晴天、晴空、放晴' },
-        { c: '情', p: 'qíng', w: '心情、人情、情歌' },
-        { c: '请', p: 'qǐng', w: '请问、请坐、请教' },
-        { c: '蜻', p: 'qīng', w: '蜻蜓' },
-        { c: '鲭', p: 'qīng', w: '鲭鱼' }
+      { base: '青', py: 'qīng', en: 'green / young', items: [
+        { c: '清', p: 'qīng', e: '💧', en: 'clear', w: '清水', wen: 'clear water', more: '清早 (early morning)、清风 (cool breeze)' },
+        { c: '晴', p: 'qíng', e: '☀️', en: 'sunny', w: '晴天', wen: 'sunny day', more: '晴空 (clear sky)、放晴 (clear up)' },
+        { c: '情', p: 'qíng', e: '❤️', en: 'feeling', w: '心情', wen: 'mood', more: '情歌 (love song)、人情 (favor)' },
+        { c: '请', p: 'qǐng', e: '🙏', en: 'please', w: '请坐', wen: 'please sit', more: '请问 (excuse me)、请教 (ask for advice)' },
+        { c: '蜻', p: 'qīng', e: '🪰', en: 'dragonfly', w: '蜻蜓', wen: 'dragonfly', more: '' }
       ]},
-      { base: '巴', py: 'bā', items: [
-        { c: '把', p: 'bǎ', w: '把手、把门、把关' },
-        { c: '爸', p: 'bà', w: '爸爸' },
-        { c: '吧', p: 'ba', w: '来吧、好吧、走吧' },
-        { c: '芭', p: 'bā', w: '芭蕉、芭蕉扇' },
-        { c: '笆', p: 'bā', w: '篱笆、笆斗' },
-        { c: '疤', p: 'bā', w: '伤疤' }
+      { base: '巴', py: 'bā', en: 'tail / end', items: [
+        { c: '把', p: 'bǎ', e: '✋', en: 'hold / handle', w: '把手', wen: 'handle', more: '把门 (guard door)' },
+        { c: '爸', p: 'bà', e: '👨', en: 'dad', w: '爸爸', wen: 'dad / father', more: '' },
+        { c: '吧', p: 'ba', e: '🙂', en: 'okay / particle', w: '好吧', wen: 'okay / alright', more: '来吧 (come on)、走吧 (let us go)' },
+        { c: '疤', p: 'bā', e: '🩹', en: 'scar', w: '伤疤', wen: 'scar', more: '' }
       ]},
-      { base: '中', py: 'zhōng', items: [
-        { c: '钟', p: 'zhōng', w: '时钟、钟表、闹钟' },
-        { c: '忠', p: 'zhōng', w: '忠心、忠诚' },
-        { c: '肿', p: 'zhǒng', w: '肿了' },
-        { c: '种', p: 'zhòng', w: '种地、种花、种子' },
-        { c: '仲', p: 'zhòng', w: '仲春、仲夏、仲秋' }
+      { base: '中', py: 'zhōng', en: 'middle', items: [
+        { c: '钟', p: 'zhōng', e: '⏰', en: 'clock', w: '闹钟', wen: 'alarm clock', more: '时钟 (clock)、钟表 (clocks & watches)' },
+        { c: '忠', p: 'zhōng', e: '🤝', en: 'loyal', w: '忠心', wen: 'loyalty', more: '忠诚 (loyal)' },
+        { c: '肿', p: 'zhǒng', e: '🤕', en: 'swollen', w: '肿了', wen: 'swollen', more: '' },
+        { c: '种', p: 'zhòng', e: '🌱', en: 'plant / seed', w: '种花', wen: 'plant flowers', more: '种地 (farm)、种子 (seed · zhǒng)' }
       ]},
-      { base: '星', py: 'xīng', items: [
-        { c: '猩', p: 'xīng', w: '猩猩、大猩猩' },
-        { c: '醒', p: 'xǐng', w: '睡醒、清醒、醒目' },
-        { c: '腥', p: 'xīng', w: '腥气、腥臭' },
-        { c: '惺', p: 'xīng', w: '假惺惺' }
+      { base: '星', py: 'xīng', en: 'star', items: [
+        { c: '猩', p: 'xīng', e: '🦍', en: 'gorilla', w: '猩猩', wen: 'gorilla / ape', more: '大猩猩 (big gorilla)' },
+        { c: '醒', p: 'xǐng', e: '⏰', en: 'wake up', w: '睡醒', wen: 'wake up', more: '清醒 (awake)、醒目 (eye-catching)' },
+        { c: '腥', p: 'xīng', e: '🐟', en: 'fishy smell', w: '腥味', wen: 'fishy smell', more: '' }
       ]},
-      { base: '马', py: 'mǎ', items: [
-        { c: '妈', p: 'mā', w: '妈妈、姨妈、姑妈' },
-        { c: '码', p: 'mǎ', w: '码头、号码' },
-        { c: '玛', p: 'mǎ', w: '玛瑙' },
-        { c: '蚂', p: 'mǎ', w: '蚂蚁' },
-        { c: '骂', p: 'mà', w: '骂人' },
-        { c: '吗', p: 'ma', w: '去吗、好吗' }
+      { base: '马', py: 'mǎ', en: 'horse', items: [
+        { c: '妈', p: 'mā', e: '👩', en: 'mom', w: '妈妈', wen: 'mom / mother', more: '姨妈 (aunt)、姑妈 (aunt)' },
+        { c: '吗', p: 'ma', e: '❓', en: 'question?', w: '好吗', wen: 'is it okay?', more: '去吗 (going?)' },
+        { c: '码', p: 'mǎ', e: '🔢', en: 'number / code', w: '号码', wen: 'number', more: '码头 (pier / dock)' },
+        { c: '蚂', p: 'mǎ', e: '🐜', en: 'ant', w: '蚂蚁', wen: 'ant', more: '' },
+        { c: '骂', p: 'mà', e: '😠', en: 'scold', w: '骂人', wen: 'scold someone', more: '' }
       ]},
-      { base: '羊', py: 'yáng', items: [
-        { c: '洋', p: 'yáng', w: '海洋、洋娃娃' },
-        { c: '养', p: 'yǎng', w: '养花、养老、养病' },
-        { c: '氧', p: 'yǎng', w: '氧气' },
-        { c: '痒', p: 'yǎng', w: '很痒、痒痒' },
-        { c: '样', p: 'yàng', w: '样子、榜样、一样' }
+      { base: '羊', py: 'yáng', en: 'sheep', items: [
+        { c: '洋', p: 'yáng', e: '🌊', en: 'ocean', w: '海洋', wen: 'ocean', more: '洋娃娃 (doll)' },
+        { c: '养', p: 'yǎng', e: '🌱', en: 'raise / care', w: '养花', wen: 'grow flowers', more: '养病 (rest & recover)' },
+        { c: '氧', p: 'yǎng', e: '💨', en: 'oxygen', w: '氧气', wen: 'oxygen', more: '' },
+        { c: '痒', p: 'yǎng', e: '😖', en: 'itchy', w: '很痒', wen: 'very itchy', more: '痒痒 (ticklish / itchy)' },
+        { c: '样', p: 'yàng', e: '👯', en: 'same / look', w: '一样', wen: 'the same', more: '样子 (appearance)' }
       ]},
-      { base: '米', py: 'mǐ', items: [
-        { c: '咪', p: 'mī', w: '猫咪、妈咪' },
-        { c: '迷', p: 'mí', w: '迷路、球迷、迷人' },
-        { c: '谜', p: 'mí', w: '谜语、猜谜' },
-        { c: '麋', p: 'mí', w: '麋鹿' }
+      { base: '米', py: 'mǐ', en: 'rice', items: [
+        { c: '咪', p: 'mī', e: '🐱', en: 'meow / kitty', w: '猫咪', wen: 'kitty', more: '' },
+        { c: '迷', p: 'mí', e: '🧭', en: 'lost / fan', w: '迷路', wen: 'get lost', more: '球迷 (sports fan)' },
+        { c: '谜', p: 'mí', e: '🧩', en: 'riddle', w: '猜谜', wen: 'guess a riddle', more: '谜语 (riddle)' }
       ]},
-      { base: '方', py: 'fāng', items: [
-        { c: '芳', p: 'fāng', w: '芬芳、芳草' },
-        { c: '房', p: 'fáng', w: '房子、房东、房客' },
-        { c: '防', p: 'fáng', w: '防火、防风、预防' },
-        { c: '仿', p: 'fǎng', w: '仿照、仿生学' },
-        { c: '纺', p: 'fǎng', w: '纺织、纺车' },
-        { c: '访', p: 'fǎng', w: '访问、来访' },
-        { c: '放', p: 'fàng', w: '放学、放心、放假' }
+      { base: '方', py: 'fāng', en: 'square / side', items: [
+        { c: '芳', p: 'fāng', e: '🌸', en: 'fragrant', w: '芬芳', wen: 'fragrant', more: '芳草 (fragrant grass)' },
+        { c: '房', p: 'fáng', e: '🏠', en: 'house / room', w: '房子', wen: 'house', more: '房东 (landlord)' },
+        { c: '防', p: 'fáng', e: '🛡️', en: 'prevent / guard', w: '防火', wen: 'fire safety', more: '预防 (prevent)' },
+        { c: '访', p: 'fǎng', e: '🚪', en: 'visit', w: '访问', wen: 'visit', more: '来访 (pay a visit)' },
+        { c: '放', p: 'fàng', e: '🎒', en: 'put / release', w: '放学', wen: 'finish school', more: '放心 (do not worry)、放假 (on holiday)' }
       ]},
-      { base: '用', py: 'yòng', items: [
-        { c: '拥', p: 'yōng', w: '拥抱、拥有' },
-        { c: '勇', p: 'yǒng', w: '勇敢、勇气、英勇' },
-        { c: '踊', p: 'yǒng', w: '踊跃' },
-        { c: '涌', p: 'yǒng', w: '涌出、涌现' },
-        { c: '蛹', p: 'yǒng', w: '虫蛹' }
+      { base: '用', py: 'yòng', en: 'use', items: [
+        { c: '拥', p: 'yōng', e: '🤗', en: 'hug', w: '拥抱', wen: 'hug', more: '拥有 (own / have)' },
+        { c: '勇', p: 'yǒng', e: '🦸', en: 'brave', w: '勇敢', wen: 'brave', more: '勇气 (courage)' },
+        { c: '涌', p: 'yǒng', e: '🌊', en: 'gush out', w: '涌出', wen: 'gush out', more: '' }
       ]},
-      { base: '分', py: 'fēn', items: [
-        { c: '芬', p: 'fēn', w: '芬芳' },
-        { c: '纷', p: 'fēn', w: '纷纷' },
-        { c: '吩', p: 'fēn', w: '吩咐' },
-        { c: '粉', p: 'fěn', w: '米粉、粉笔、面粉' },
-        { c: '份', p: 'fèn', w: '一份、份子' }
+      { base: '分', py: 'fēn', en: 'divide', items: [
+        { c: '芬', p: 'fēn', e: '🌺', en: 'sweet smell', w: '芬芳', wen: 'fragrant', more: '' },
+        { c: '纷', p: 'fēn', e: '❄️', en: 'one after another', w: '纷纷', wen: 'falling thickly', more: '' },
+        { c: '粉', p: 'fěn', e: '🍚', en: 'powder / noodle', w: '米粉', wen: 'rice noodles', more: '粉笔 (chalk)、面粉 (flour)' },
+        { c: '份', p: 'fèn', e: '📦', en: 'portion / copy', w: '一份', wen: 'one portion', more: '' }
       ]},
-      { base: '包', py: 'bāo', items: [
-        { c: '苞', p: 'bāo', w: '苞米、花苞' },
-        { c: '胞', p: 'bāo', w: '同胞、细胞' },
-        { c: '雹', p: 'báo', w: '冰雹' },
-        { c: '饱', p: 'bǎo', w: '吃饱、饱了' },
-        { c: '抱', p: 'bào', w: '拥抱、抱着' }
+      { base: '包', py: 'bāo', en: 'bag / wrap', items: [
+        { c: '苞', p: 'bāo', e: '🌷', en: 'bud', w: '花苞', wen: 'flower bud', more: '' },
+        { c: '饱', p: 'bǎo', e: '😋', en: 'full (ate)', w: '吃饱', wen: 'ate until full', more: '' },
+        { c: '抱', p: 'bào', e: '🤗', en: 'hug / hold', w: '拥抱', wen: 'hug', more: '抱着 (holding in arms)' },
+        { c: '雹', p: 'báo', e: '🧊', en: 'hail', w: '冰雹', wen: 'hailstone', more: '' }
       ]},
-      { base: '主', py: 'zhǔ', items: [
-        { c: '拄', p: 'zhǔ', w: '拄着' },
-        { c: '住', p: 'zhù', w: '住房、住家、站住' },
-        { c: '柱', p: 'zhù', w: '柱子、柱石' },
-        { c: '注', p: 'zhù', w: '注意、注入' },
-        { c: '驻', p: 'zhù', w: '驻军、驻守' },
-        { c: '蛀', p: 'zhù', w: '蛀虫' }
+      { base: '主', py: 'zhǔ', en: 'host / main', items: [
+        { c: '住', p: 'zhù', e: '🏠', en: 'live / stop', w: '住房', wen: 'housing', more: '站住 (stop!)' },
+        { c: '柱', p: 'zhù', e: '🏛️', en: 'pillar', w: '柱子', wen: 'pillar / post', more: '' },
+        { c: '注', p: 'zhù', e: '👀', en: 'notice / focus', w: '注意', wen: 'pay attention', more: '' },
+        { c: '蛀', p: 'zhù', e: '🐛', en: 'moth-eaten', w: '蛀虫', wen: 'boring insect', more: '' }
       ]},
-      { base: '丁', py: 'dīng', items: [
-        { c: '叮', p: 'dīng', w: '叮当、叮咬' },
-        { c: '盯', p: 'dīng', w: '盯着、盯住' },
-        { c: '钉', p: 'dīng', w: '钉子' },
-        { c: '顶', p: 'dǐng', w: '头顶、顶风' },
-        { c: '订', p: 'dìng', w: '订正、订立' }
+      { base: '丁', py: 'dīng', en: 'nail / tiny', items: [
+        { c: '叮', p: 'dīng', e: '🦟', en: 'bite (bug)', w: '叮咬', wen: 'bite / sting', more: '叮当 (jingle)' },
+        { c: '盯', p: 'dīng', e: '👁️', en: 'stare at', w: '盯着', wen: 'stare at', more: '' },
+        { c: '钉', p: 'dīng', e: '📌', en: 'nail', w: '钉子', wen: 'nail', more: '' },
+        { c: '顶', p: 'dǐng', e: '⛰️', en: 'top / head', w: '头顶', wen: 'top of head', more: '顶风 (against wind)' },
+        { c: '订', p: 'dìng', e: '📝', en: 'order / correct', w: '订正', wen: 'correct mistakes', more: '' }
       ]},
-      { base: '古', py: 'gǔ', items: [
-        { c: '姑', p: 'gū', w: '姑姑、姑娘' },
-        { c: '估', p: 'gū', w: '估计' },
-        { c: '咕', p: 'gū', w: '咕咚' },
-        { c: '菇', p: 'gū', w: '蘑菇、香菇' },
-        { c: '故', p: 'gù', w: '故事、故乡' },
-        { c: '固', p: 'gù', w: '固定、加固' }
+      { base: '古', py: 'gǔ', en: 'old / ancient', items: [
+        { c: '姑', p: 'gū', e: '👩', en: 'aunt / girl', w: '姑娘', wen: 'young lady', more: '姑姑 (aunt)' },
+        { c: '估', p: 'gū', e: '🤔', en: 'estimate', w: '估计', wen: 'guess / estimate', more: '' },
+        { c: '咕', p: 'gū', e: '🔔', en: 'thud sound', w: '咕咚', wen: 'thud / plop', more: '' },
+        { c: '菇', p: 'gū', e: '🍄', en: 'mushroom', w: '蘑菇', wen: 'mushroom', more: '香菇 (shiitake)' },
+        { c: '故', p: 'gù', e: '📖', en: 'story / old', w: '故事', wen: 'story', more: '故乡 (hometown)' }
       ]},
-      { base: '票', py: 'piào', items: [
-        { c: '漂', p: 'piào', w: '漂亮、漂流、漂白' },
-        { c: '飘', p: 'piāo', w: '飘扬、飘落、飘舞' },
-        { c: '瓢', p: 'piáo', w: '瓢虫' },
-        { c: '瞟', p: 'piǎo', w: '瞟一眼' }
+      { base: '票', py: 'piào', en: 'ticket', items: [
+        { c: '漂', p: 'piào', e: '✨', en: 'pretty', w: '漂亮', wen: 'pretty', more: '漂流 (drift · piāo)' },
+        { c: '飘', p: 'piāo', e: '🍂', en: 'float in air', w: '飘落', wen: 'drift down', more: '飘扬 (flutter)' },
+        { c: '瓢', p: 'piáo', e: '🐞', en: 'ladybug', w: '瓢虫', wen: 'ladybug', more: '' }
       ]},
-      { base: '胡', py: 'hú', items: [
-        { c: '湖', p: 'hú', w: '湖水、湖泊' },
-        { c: '蝴', p: 'hú', w: '蝴蝶' },
-        { c: '糊', p: 'hú', w: '糊涂、面糊' },
-        { c: '葫', p: 'hú', w: '葫芦' },
-        { c: '瑚', p: 'hú', w: '珊瑚' }
+      { base: '胡', py: 'hú', en: 'beard', items: [
+        { c: '湖', p: 'hú', e: '🏞️', en: 'lake', w: '湖水', wen: 'lake water', more: '' },
+        { c: '蝴', p: 'hú', e: '🦋', en: 'butterfly', w: '蝴蝶', wen: 'butterfly', more: '' },
+        { c: '糊', p: 'hú', e: '😵', en: 'confused', w: '糊涂', wen: 'confused', more: '' },
+        { c: '葫', p: 'hú', e: '🥒', en: 'gourd', w: '葫芦', wen: 'gourd', more: '' }
       ]}
-    ];
+    ];;
     const B7_RADICALS = [
-      { rad: '口', meaning: '与口的动作、声音或语气有关', chars: ['叶','唱','吃','哈','叫','只','回','吗','听','告','吹','呱','呢','喊','啦','哪','呀','咕','咚','加','咬','啊','嘴','鸣','吓','啄','呼','呵','哟','响'] },
-      { rad: '女', meaning: '多与女性有关', chars: ['妈','好','奶','要','姐','妹','婆','她','娃','婶'] },
-      { rad: '木', meaning: '多与树木或木制家具有关', chars: ['树','桃','梅','柳','果','椅','桌','朵','样','根','棍','森','林','棵','桶','枝','松','呆','床'] },
-      { rad: '氵', meaning: '多与水或液体流动有关', chars: ['泳','游','河','没','浇','洞','清','漂','满','汽','湖','洗','法','流','汗'] },
-      { rad: '扌', meaning: '多与手的动作有关', chars: ['捉','打','把','找','按','抱','摔','掉','拔','拉','抬','扑','拇','指','接','摸','撞','抖','拨'] },
-      { rad: '亻', meaning: '多与人的行为或称呼有关', chars: ['做','他','们','你','住','仗','伯','假','伸','倒','停','信','什','付','件','候'] },
-      { rad: '艹', meaning: '多与花草植物有关', chars: ['花','草','蓝','落','藏','苗','荷','菊','节','萝','蘑','菇','苔'] },
-      { rad: '犭', meaning: '多与动物有关', chars: ['狗','猫','猴','猩','狼','狮','狐','狸','猪'] },
-      { rad: '讠', meaning: '多与说话、语言有关', chars: ['说','请','谢','话','诉','谁','认','该','记'] },
-      { rad: '辶', meaning: '多与走路、移动有关', chars: ['还','迷','过','边','送','逃','道','这','近','透','远','迟'] },
-      { rad: '竹', meaning: '多与竹子或竹制品有关', chars: ['笔','等','笨','篮','竿','算'] },
-      { rad: '钅', meaning: '多与金属或金属器具有关', chars: ['错','钓','钩','钟'] },
-      { rad: '鸟', meaning: '多与鸟类有关', chars: ['鸡','鸭','鹅'] },
-      { rad: '心 / 忄', meaning: '多与心理、情感有关', chars: ['急','总','念','想','怎','快','怕','慢','忙','怪','怜','忘','忽','您'] }
+      { rad: '口', meaning: '与口的动作、声音或语气有关', en: 'Mouth / speech / sound', chars: ['叶','唱','吃','哈','叫','只','回','吗','听','告','吹','呱','呢','喊','啦','哪','呀','咕','咚','加','咬','啊','嘴','鸣','吓','啄','呼','呵','哟','响'] },
+      { rad: '女', meaning: '多与女性有关', en: 'Female / woman', chars: ['妈','好','奶','要','姐','妹','婆','她','娃','婶'] },
+      { rad: '木', meaning: '多与树木或木制家具有关', en: 'Tree / wood / furniture', chars: ['树','桃','梅','柳','果','椅','桌','朵','样','根','棍','森','林','棵','桶','枝','松','呆','床'] },
+      { rad: '氵', meaning: '多与水或液体流动有关', en: 'Water / liquid', chars: ['泳','游','河','没','浇','洞','清','漂','满','汽','湖','洗','法','流','汗'] },
+      { rad: '扌', meaning: '多与手的动作有关', en: 'Hand / actions by hand', chars: ['捉','打','把','找','按','抱','摔','掉','拔','拉','抬','扑','拇','指','接','摸','撞','抖','拨'] },
+      { rad: '亻', meaning: '多与人的行为或称呼有关', en: 'Person / people', chars: ['做','他','们','你','住','仗','伯','假','伸','倒','停','信','什','付','件','候'] },
+      { rad: '艹', meaning: '多与花草植物有关', en: 'Grass / plants / flowers', chars: ['花','草','蓝','落','藏','苗','荷','菊','节','萝','蘑','菇','苔'] },
+      { rad: '犭', meaning: '多与动物有关', en: 'Animals / beasts', chars: ['狗','猫','猴','猩','狼','狮','狐','狸','猪'] },
+      { rad: '讠', meaning: '多与说话、语言有关', en: 'Speech / language / words', chars: ['说','请','谢','话','诉','谁','认','该','记'] },
+      { rad: '辶', meaning: '多与走路、移动有关', en: 'Walk / movement', chars: ['还','迷','过','边','送','逃','道','这','近','透','远','迟'] },
+      { rad: '竹', meaning: '多与竹子或竹制品有关', en: 'Bamboo / bamboo tools', chars: ['笔','等','笨','篮','竿','算'] },
+      { rad: '钅', meaning: '多与金属或金属器具有关', en: 'Metal / metal tools', chars: ['错','钓','钩','钟'] },
+      { rad: '鸟', meaning: '多与鸟类有关', en: 'Birds', chars: ['鸡','鸭','鹅'] },
+      { rad: '心 / 忄', meaning: '多与心理、情感有关', en: 'Heart / feelings / mind', chars: ['急','总','念','想','怎','快','怕','慢','忙','怪','怜','忘','忽','您'] }
     ];
     const B7_HOMOPHONES = [
-      { py: 'hé', items: [{c:'和',w:'和气、和好'},{c:'河',w:'河水、河马'},{c:'盒',w:'盒子、盒盖'},{c:'荷',w:'荷花、荷叶'}] },
-      { py: 'shí', items: [{c:'石',w:'石头、石山'},{c:'什',w:'什物、家什'},{c:'食',w:'食物'},{c:'时',w:'小时、时光'}] },
-      { py: 'bèi', items: [{c:'贝',w:'宝贝、贝壳'},{c:'背',w:'背心、背后'},{c:'被',w:'被子、被动'},{c:'备',w:'准备、备忘'}] },
-      { py: 'méi', items: [{c:'没',w:'没有、没来'},{c:'眉',w:'眉毛、眉头'},{c:'梅',w:'梅花、梅花鹿'}] },
-      { py: 'qīng', items: [{c:'青',w:'青草、青鱼'},{c:'清',w:'清水、清明'},{c:'轻',w:'年轻、轻轻'}] },
-      { py: 'qí', items: [{c:'奇',w:'奇怪、奇才'},{c:'其',w:'其他、其实'},{c:'骑',w:'骑马、骑车'}] },
-      { py: 'hú', items: [{c:'胡',w:'胡子、胡闹'},{c:'湖',w:'湖水、湖面'},{c:'狐',w:'狐狸'}] },
-      { py: 'zuò', items: [{c:'做',w:'做饭、做事'},{c:'坐',w:'坐好、请坐'},{c:'座',w:'一座山、座位'}] },
-      { py: 'dào / lù', items: [{c:'到',w:'到了、到家'},{c:'道',w:'道路、知道'},{c:'路',w:'大路、马路'},{c:'鹿',w:'梅花鹿'}] },
-      { py: 'shēng', items: [{c:'声',w:'声音、大声'},{c:'生',w:'生日、生字'}] },
-      { py: 'míng', items: [{c:'名',w:'名字、名人'},{c:'明',w:'明月、明天'}] },
-      { py: 'táo', items: [{c:'逃',w:'逃跑、逃走'},{c:'桃',w:'桃花、桃子'}] },
-      { py: 'gōng', items: [{c:'工',w:'工人、工厂'},{c:'公',w:'公共、公鸡'}] },
-      { py: 'dōng', items: [{c:'东',w:'东方、东边'},{c:'冬',w:'冬天、冬季'}] },
-      { py: 'zài', items: [{c:'在',w:'在那里'},{c:'再',w:'再见、再来'}] },
-      { py: 'lán', items: [{c:'蓝',w:'蓝天、天蓝'},{c:'篮',w:'竹篮、篮球'}] }
-    ];
+      { py: 'hé', items: [
+        { c:'和', e:'🤝', en:'and / peace', w:'和好', wen:'make peace' },
+        { c:'河', e:'🌊', en:'river', w:'河水', wen:'river water' },
+        { c:'盒', e:'📦', en:'box', w:'盒子', wen:'box' },
+        { c:'荷', e:'🪷', en:'lotus', w:'荷花', wen:'lotus flower' }
+      ]},
+      { py: 'shí', items: [
+        { c:'石', e:'🪨', en:'stone', w:'石头', wen:'stone / rock' },
+        { c:'食', e:'🍱', en:'food', w:'食物', wen:'food' },
+        { c:'时', e:'⏰', en:'time / hour', w:'小时', wen:'hour' }
+      ]},
+      { py: 'bèi', items: [
+        { c:'贝', e:'🐚', en:'shell / baby', w:'宝贝', wen:'baby / treasure' },
+        { c:'背', e:'🎒', en:'back', w:'背后', wen:'behind' },
+        { c:'被', e:'🛏️', en:'quilt', w:'被子', wen:'quilt / blanket' },
+        { c:'备', e:'📝', en:'prepare', w:'准备', wen:'prepare' }
+      ]},
+      { py: 'méi', items: [
+        { c:'没', e:'❌', en:'not have', w:'没有', wen:'do not have' },
+        { c:'眉', e:'🤨', en:'eyebrow', w:'眉毛', wen:'eyebrow' },
+        { c:'梅', e:'🌺', en:'plum flower', w:'梅花', wen:'plum blossom' }
+      ]},
+      { py: 'qīng', items: [
+        { c:'青', e:'🌱', en:'green', w:'青草', wen:'green grass' },
+        { c:'清', e:'💧', en:'clear', w:'清水', wen:'clear water' },
+        { c:'轻', e:'🪶', en:'lightweight', w:'轻轻', wen:'gently / lightly' }
+      ]},
+      { py: 'qí', items: [
+        { c:'奇', e:'😲', en:'strange', w:'奇怪', wen:'strange' },
+        { c:'其', e:'👉', en:'other / actual', w:'其他', wen:'other' },
+        { c:'骑', e:'🐎', en:'ride', w:'骑马', wen:'ride a horse' }
+      ]},
+      { py: 'hú', items: [
+        { c:'胡', e:'🧔', en:'beard', w:'胡子', wen:'beard / mustache' },
+        { c:'湖', e:'🏞️', en:'lake', w:'湖水', wen:'lake water' },
+        { c:'狐', e:'🦊', en:'fox', w:'狐狸', wen:'fox' }
+      ]},
+      { py: 'zuò', items: [
+        { c:'做', e:'🍳', en:'do / make', w:'做饭', wen:'cook a meal' },
+        { c:'坐', e:'🪑', en:'sit', w:'请坐', wen:'please sit' },
+        { c:'座', e:'⛰️', en:'seat / mount', w:'一座山', wen:'one mountain' }
+      ]},
+      { py: 'dào / lù', items: [
+        { c:'到', e:'📍', en:'arrive', w:'到了', wen:'arrived' },
+        { c:'道', e:'🛣️', en:'road / know', w:'知道', wen:'know' },
+        { c:'路', e:'🚶', en:'path / road', w:'马路', wen:'street / road' },
+        { c:'鹿', e:'🦌', en:'deer', w:'梅花鹿', wen:'sika deer' }
+      ]},
+      { py: 'shēng', items: [
+        { c:'声', e:'🔊', en:'sound', w:'声音', wen:'sound / voice' },
+        { c:'生', e:'🎂', en:'birth / grow', w:'生日', wen:'birthday' }
+      ]},
+      { py: 'míng', items: [
+        { c:'名', e:'🏷️', en:'name', w:'名字', wen:'name' },
+        { c:'明', e:'☀️', en:'bright / next', w:'明天', wen:'tomorrow' }
+      ]},
+      { py: 'táo', items: [
+        { c:'逃', e:'🏃', en:'run away', w:'逃跑', wen:'run away' },
+        { c:'桃', e:'🍑', en:'peach', w:'桃花', wen:'peach blossom' }
+      ]},
+      { py: 'gōng', items: [
+        { c:'工', e:'👷', en:'work', w:'工人', wen:'worker' },
+        { c:'公', e:'🐓', en:'public / male', w:'公鸡', wen:'rooster' }
+      ]},
+      { py: 'dōng', items: [
+        { c:'东', e:'➡️', en:'east', w:'东方', wen:'the east' },
+        { c:'冬', e:'❄️', en:'winter', w:'冬天', wen:'winter' }
+      ]},
+      { py: 'zài', items: [
+        { c:'在', e:'📍', en:'at / in', w:'在家', wen:'at home' },
+        { c:'再', e:'👋', en:'again', w:'再见', wen:'goodbye' }
+      ]},
+      { py: 'lán', items: [
+        { c:'蓝', e:'🔵', en:'blue', w:'蓝天', wen:'blue sky' },
+        { c:'篮', e:'🏀', en:'basket', w:'篮球', wen:'basketball' }
+      ]}
+    ];;
     const B7_POLYPHONES = [
-      { c: '长', readings: [{ p: 'cháng', w: '长短、长沙、长铅笔' }, { p: 'zhǎng', w: '长大、长高、成长' }] },
-      { c: '种', readings: [{ p: 'zhòng', w: '种地、种花、种菜' }, { p: 'zhǒng', w: '种子、花种、育种' }] },
-      { c: '觉', readings: [{ p: 'jué', w: '觉得、觉醒、觉悟' }, { p: 'jiào', w: '睡觉' }] },
-      { c: '了', readings: [{ p: 'le', w: '好了、吃了、做完了' }, { p: 'liǎo', w: '了不起、了解' }] },
-      { c: '着', readings: [{ p: 'zhe', w: '看着、走着' }, { p: 'zháo', w: '着火、着急、睡着' }] },
-      { c: '还', readings: [{ p: 'hái', w: '还是、还要、还有' }, { p: 'huán', w: '还给、交还' }] },
-      { c: '什', readings: [{ p: 'shén', w: '什么' }, { p: 'shí', w: '什锦、什物、家什' }] },
-      { c: '干', readings: [{ p: 'gān', w: '干净、干草' }, { p: 'gàn', w: '能干、干活、干什么' }] },
-      { c: '漂', readings: [{ p: 'piāo', w: '漂流、漂浮' }, { p: 'piǎo', w: '漂白、漂洗' }, { p: 'piào', w: '漂亮' }] },
-      { c: '只', readings: [{ p: 'zhī', w: '一只、三只' }, { p: 'zhǐ', w: '只能、只好、只有' }] },
-      { c: '背', readings: [{ p: 'bēi', w: '背带、背书包' }, { p: 'bèi', w: '背心、背书、背后' }] },
-      { c: '数', readings: [{ p: 'shǔ', w: '数一数、数落' }, { p: 'shù', w: '算数、数目、数学' }] },
-      { c: '为', readings: [{ p: 'wéi', w: '因为、成为、作为' }, { p: 'wèi', w: '为了、为什么' }] },
-      { c: '倒', readings: [{ p: 'dǎo', w: '摔倒、倒台' }, { p: 'dào', w: '倒退、倒车、倒影' }] },
-      { c: '假', readings: [{ p: 'jiǎ', w: '假山、假装、假的' }, { p: 'jià', w: '放假、假期' }] },
-      { c: '好', readings: [{ p: 'hǎo', w: '好人、好朋友、美好' }, { p: 'hào', w: '爱好、喜好' }] }
-    ];
+      { c: '长', readings: [
+        { p: 'cháng', e: '📏', en: 'long', w: '长短', wen: 'length' },
+        { p: 'zhǎng', e: '🌱', en: 'grow up', w: '长大', wen: 'grow up' }
+      ]},
+      { c: '种', readings: [
+        { p: 'zhòng', e: '🌱', en: 'to plant', w: '种花', wen: 'plant flowers' },
+        { p: 'zhǒng', e: '🌰', en: 'seed / kind', w: '种子', wen: 'seed' }
+      ]},
+      { c: '觉', readings: [
+        { p: 'jué', e: '💭', en: 'feel / think', w: '觉得', wen: 'feel / think' },
+        { p: 'jiào', e: '😴', en: 'sleep', w: '睡觉', wen: 'sleep' }
+      ]},
+      { c: '了', readings: [
+        { p: 'le', e: '✅', en: 'already (past)', w: '吃了', wen: 'ate' },
+        { p: 'liǎo', e: '🌟', en: 'understand / amazing', w: '了解', wen: 'understand' }
+      ]},
+      { c: '着', readings: [
+        { p: 'zhe', e: '👀', en: 'action (-ing)', w: '看着', wen: 'looking at' },
+        { p: 'zháo', e: '🔥', en: 'catch / asleep', w: '睡着', wen: 'fall asleep' }
+      ]},
+      { c: '还', readings: [
+        { p: 'hái', e: '➕', en: 'still / also', w: '还有', wen: 'still have' },
+        { p: 'huán', e: '↩️', en: 'give back', w: '还给', wen: 'return to' }
+      ]},
+      { c: '什', readings: [
+        { p: 'shén', e: '❓', en: 'what', w: '什么', wen: 'what' },
+        { p: 'shí', e: '🍱', en: 'mixed', w: '什锦', wen: 'assorted' }
+      ]},
+      { c: '干', readings: [
+        { p: 'gān', e: '✨', en: 'clean / dry', w: '干净', wen: 'clean' },
+        { p: 'gàn', e: '🛠️', en: 'do / work', w: '干活', wen: 'do work' }
+      ]},
+      { c: '漂', readings: [
+        { p: 'piāo', e: '🍃', en: 'float', w: '漂流', wen: 'drift / float' },
+        { p: 'piǎo', e: '🧺', en: 'bleach', w: '漂白', wen: 'bleach white' },
+        { p: 'piào', e: '💃', en: 'pretty', w: '漂亮', wen: 'pretty' }
+      ]},
+      { c: '只', readings: [
+        { p: 'zhī', e: '🐱', en: 'measure (animal)', w: '一只', wen: 'one (animal)' },
+        { p: 'zhǐ', e: '☝️', en: 'only', w: '只有', wen: 'only have' }
+      ]},
+      { c: '背', readings: [
+        { p: 'bēi', e: '🎒', en: 'carry on back', w: '背书包', wen: 'carry backpack' },
+        { p: 'bèi', e: '🧍', en: 'the back', w: '背后', wen: 'behind' }
+      ]},
+      { c: '数', readings: [
+        { p: 'shǔ', e: '☝️', en: 'to count', w: '数一数', wen: 'count' },
+        { p: 'shù', e: '🔢', en: 'number / math', w: '数学', wen: 'math' }
+      ]},
+      { c: '为', readings: [
+        { p: 'wéi', e: '✨', en: 'become / be', w: '成为', wen: 'become' },
+        { p: 'wèi', e: '🎯', en: 'for / why', w: '为了', wen: 'in order to' }
+      ]},
+      { c: '倒', readings: [
+        { p: 'dǎo', e: '🤕', en: 'fall down', w: '摔倒', wen: 'fall over' },
+        { p: 'dào', e: '🪞', en: 'reverse / pour', w: '倒影', wen: 'reflection' }
+      ]},
+      { c: '假', readings: [
+        { p: 'jiǎ', e: '🎭', en: 'fake / false', w: '假的', wen: 'fake' },
+        { p: 'jià', e: '🏖️', en: 'vacation', w: '放假', wen: 'have a holiday' }
+      ]},
+      { c: '好', readings: [
+        { p: 'hǎo', e: '👍', en: 'good / well', w: '好人', wen: 'good person' },
+        { p: 'hào', e: '❤️', en: 'hobby / love', w: '爱好', wen: 'hobby' }
+      ]}
+    ];;
     const B7_IDIOMS = [
       "白面书生","白日做梦","白手起家","冰天雪地","病从口入","不得人心","不见天日","不明不白",
       "不三不四","不上不下","不在话下","不知所措","不知所云","不能自拔","不毛之地","不名一文",
@@ -9413,7 +10198,7 @@
     ];
 
     function renderUnlockedDbPanel(char) {
-      const entry = WORD_SENT_DB[char];
+      const entry = (state.bookId === 0 && KIDS_WORD_SENT_DB[char]) ? KIDS_WORD_SENT_DB[char] : (WORD_SENT_DB[char] || KIDS_WORD_SENT_DB[char]);
       const panel = document.getElementById('db-reward-panel');
       const badge = document.getElementById('db-reward-badge');
       const body = document.getElementById('db-reward-body');
@@ -9465,6 +10250,7 @@
       trad: localStorage.getItem('swkd_trad') === '1', // 是否切换为繁体字
       toneColors: true,
       showPinyin: true,
+      audioOn: true,
       pureCards: false,
       bookId: 1,
       lessonId: 1,
@@ -9546,7 +10332,7 @@
     setupTTS();
 
     function speak(text, rate = 0.75) {
-      if (!('speechSynthesis' in window)) return;
+      if (!state.audioOn || !('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
@@ -9613,6 +10399,11 @@
       document.getElementById('app-sub').textContent = toScript(dict.appSub);
       document.getElementById('btn-tones').textContent = toScript(state.toneColors ? dict.toneBtnOn : dict.toneBtnOff);
       document.getElementById('btn-pinyin').textContent = toScript(state.showPinyin ? dict.pinyinBtnOn : dict.pinyinBtnOff);
+      const btnAudio = document.getElementById('btn-audio');
+      if (btnAudio) {
+        btnAudio.textContent = toScript(state.audioOn ? dict.audioBtnOn : dict.audioBtnOff);
+        btnAudio.className = 'tool-pill' + (state.audioOn ? ' active-sky' : '');
+      }
       document.getElementById('btn-pure').textContent = toScript(state.pureCards ? dict.pureBtnOn : dict.pureBtnOff);
       document.getElementById('btn-print').textContent = toScript(dict.printBtn);
       document.getElementById('flower-label').textContent = toScript(dict.flowerLabel);
@@ -9705,6 +10496,16 @@
       playBeep(560, 0.06);
       state.showPinyin = !state.showPinyin;
       document.body.classList.toggle('hide-pinyin', !state.showPinyin);
+      applyLanguage();
+    }
+
+    function toggleAudio() {
+      state.audioOn = !state.audioOn;
+      if (!state.audioOn && 'speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      } else {
+        playBeep(620, 0.06);
+      }
       applyLanguage();
     }
 
@@ -10264,7 +11065,7 @@
 
       document.getElementById('who-desc').textContent = toScript(dict.whoMemorize);
       document.getElementById('who-cards-row').innerHTML = picked.map(c => `
-        <div class="who-card" onclick="speak('${c}', 0.75)"><span class="who-py">${getCharPinyin(c)}</span><span>${toScript(c)}</span></div>
+        <div class="who-card" onclick="speak('${c}', 0.75)"><span class="who-py">${getCharPinyin(c)}</span><span class="who-char">${toScript(c)}</span></div>
       `).join('');
 
       document.getElementById('who-controls').innerHTML = `
@@ -10280,7 +11081,7 @@
 
       const remaining = state.whoCards.filter(c => c !== state.whoMissing);
       document.getElementById('who-cards-row').innerHTML = [
-        ...remaining.map(c => `<div class="who-card" onclick="speak('${c}', 0.75)"><span class="who-py">${getCharPinyin(c)}</span><span>${toScript(c)}</span></div>`),
+        ...remaining.map(c => `<div class="who-card" onclick="speak('${c}', 0.75)"><span class="who-py">${getCharPinyin(c)}</span><span class="who-char">${toScript(c)}</span></div>`),
         `<div class="who-card missing">❓</div>`
       ].join('');
 
@@ -10306,7 +11107,7 @@
         speak(guess, 0.8);
         document.getElementById('who-desc').textContent = toScript(dict.whoCorrect(toScript(guess)));
         document.getElementById('who-cards-row').innerHTML = state.whoCards.map(c => `
-          <div class="who-card" style="border-color:var(--mint-green); background:var(--mint-bg); color:#065F46;"><span class="who-py">${getCharPinyin(c)}</span><span>${toScript(c)}</span></div>
+          <div class="who-card" style="border-color:var(--mint-green); background:var(--mint-bg); color:#065F46;"><span class="who-py" style="color:#047857;">${getCharPinyin(c)}</span><span class="who-char">${toScript(c)}</span></div>
         `).join('');
         document.getElementById('who-controls').innerHTML = `
           <button class="action-pill btn-coral" onclick="startWhoGame()">${toScript(dict.whoAgainBtn)}</button>
@@ -10465,6 +11266,7 @@
       4: { en: 'Book 4 (31–40)', zh: '第四册 (31–40课)', titleEn: 'Siwu Kuaidu Book 4 · Hanzi Classroom', titleZh: '四五快读 第四册 · 识字乐园' },
       5: { en: 'Book 5 (41–50)', zh: '第五册 (41–50课)', titleEn: 'Siwu Kuaidu Book 5 · Hanzi Classroom', titleZh: '四五快读 第五册 · 识字乐园' },
       6: { en: 'Book 6 (51–60)', zh: '第六册 (51–60课)', titleEn: 'Siwu Kuaidu Book 6 · Hanzi Classroom', titleZh: '四五快读 第六册 · 识字乐园' },
+      0: { en: '🧒 Kids (90)', zh: '🧒 儿童启蒙 (36字)', titleEn: 'Kids Starter · 36 First Hanzi', titleZh: '儿童启蒙专区 · 36个入门汉字' },
       7: { en: 'Book 7 (Review)', zh: '第七册 (总复习)', titleEn: 'Siwu Kuaidu Book 7 · Review & Word Families', titleZh: '四五快读 第七册 · 总复习与字族字' }
     };
 
@@ -10485,7 +11287,8 @@
         'b7-tab-radicals': isZh ? '🧱 2. 部首馆' : '🧱 2. Radicals',
         'b7-tab-homophones': isZh ? '🎧 3. 同音字' : '🎧 3. Homophones',
         'b7-tab-polyphones': isZh ? '🔄 4. 多音字' : '🔄 4. Polyphones',
-        'b7-tab-idioms': isZh ? '📜 5. 成语库 (184)' : '📜 5. Idioms (184)'
+        'b7-tab-idioms': isZh ? '📜 5. 成语库 (184)' : '📜 5. Idioms (184)',
+        'b7-tab-games': isZh ? '🎮 6. 闯关游戏' : '🎮 6. Games'
       };
       for (const [id, txt] of Object.entries(b7Map)) {
         const el = document.getElementById(id);
@@ -10501,10 +11304,20 @@
       playBeep(660, 0.07);
       state.bookId = bid;
       const isB7 = (bid === 7);
-      document.getElementById('lesson-bar-wrap').style.display = isB7 ? 'none' : 'flex';
-      document.getElementById('b16-nav-tabs').style.display = isB7 ? 'none' : 'grid';
-      document.getElementById('b16-main-wrap').style.display = isB7 ? 'none' : 'block';
+      const isKids = (bid === 0);
+      document.getElementById('lesson-bar-wrap').style.display = (isB7 || isKids) ? 'none' : 'flex';
+      document.getElementById('b16-nav-tabs').style.display = (isB7 || isKids) ? 'none' : 'grid';
+      document.getElementById('b16-main-wrap').style.display = (isB7 || isKids) ? 'none' : 'block';
       document.getElementById('book7-container').classList.toggle('active', isB7);
+      const kc = document.getElementById('kids-container');
+      if (kc) kc.classList.toggle('active', isKids);
+
+      if (isKids) {
+        applyLanguage();
+        updateBookShelfUI();
+        renderKidsStarter();
+        return;
+      }
 
       if (!isB7) {
         LESSONS = ALL_BOOKS[bid].lessons;
@@ -10533,6 +11346,7 @@
       document.querySelectorAll('.b7-tab').forEach(b => b.classList.toggle('active', b.dataset.b7tab === t));
       document.querySelectorAll('.b7-panel').forEach(p => p.classList.remove('active'));
       document.getElementById('b7-panel-' + t).classList.add('active');
+      if (t === 'games') setB7GameMode('homo');
     }
 
     function openB7Trace(ch) {
@@ -10562,31 +11376,54 @@
       }
     }
 
+    function toggleB7More(id, ev) {
+      ev.stopPropagation();
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
     function renderB7Families() {
-      const q = (document.getElementById('b7-search-fam').value || '').trim();
+      const q = (document.getElementById('b7-search-fam').value || '').trim().toLowerCase();
       const filtered = B7_WORD_FAMILIES.filter(f =>
-        !q || f.base.includes(q) || f.items.some(i => i.c.includes(q) || i.w.includes(q))
+        !q || f.base.includes(q) || (f.en || '').toLowerCase().includes(q) ||
+        f.items.some(i => i.c.includes(q) || i.w.includes(q) || (i.en || '').toLowerCase().includes(q))
       );
-      document.getElementById('b7-families-grid').innerHTML = filtered.map(f => `
+      document.getElementById('b7-families-grid').innerHTML = filtered.map((f, fi) => `
         <div class="b7-card">
           <div class="b7-card-head">
             <div style="display:flex; align-items:center; gap:10px;">
               <span class="b7-base-char" onclick="openB7Trace('${f.base}')">${toScript(f.base)}</span>
               <div>
-                <div style="font-weight:900; font-size:1rem;">${state.lang==='zh'?toScript('独体字'):'Base'} · ${f.py}</div>
-                <div style="font-size:0.78rem; color:var(--ink-sub); font-weight:700;">${f.items.length} ${state.lang==='zh'?toScript('个字族字'):'family chars'}</div>
+                <div style="font-weight:900; font-size:0.98rem;">${state.lang==='zh'?toScript('声旁'):'Base'} · ${f.py}</div>
+                <div style="font-size:0.78rem; color:#2563EB; font-weight:700;">${f.en || ''} (${f.items.length})</div>
               </div>
             </div>
             <button class="tool-pill" onclick="speak('${f.base}。${f.items.map(x=>x.c).join('，')}', 0.8)">🔊</button>
           </div>
           <div class="b7-fam-list">
-            ${f.items.map(i => `
-              <div class="b7-fam-item" onclick="openB7Trace('${i.c}'); speak('${i.c}，${i.w}', 0.8);">
-                <span class="b7-fam-char">${toScript(i.c)}</span>
-                <span class="b7-fam-py">${i.p}</span>
-                <span class="b7-fam-words">${toScript(i.w)}</span>
-              </div>
-            `).join('')}
+            ${f.items.map((i, ii) => {
+              const mid = 'b7m-' + fi + '-' + ii;
+              return `
+              <div class="b7-fam-item-wrap">
+                <div class="b7-fam-item" onclick="openB7Trace('${i.c}'); speak('${i.c}，${i.w}', 0.8);">
+                  <div class="b7-fam-left">
+                    <span class="b7-fam-char">${toScript(i.c)}</span>
+                    <div class="b7-fam-meta">
+                      <span class="b7-fam-py">${i.p}</span>
+                      <span class="b7-fam-anchor">${i.e || ''} ${i.en || ''}</span>
+                    </div>
+                  </div>
+                  <div class="b7-fam-right">
+                    <div>
+                      <div class="b7-fam-word-top">${toScript(i.w)}</div>
+                      <div class="b7-fam-word-en">${i.wen || ''}</div>
+                    </div>
+                    ${i.more ? `<button class="b7-more-btn" onclick="toggleB7More('${mid}', event)">${state.lang==='zh'?toScript('例词'):'More'}</button>` : ''}
+                  </div>
+                </div>
+                ${i.more ? `<div class="b7-more-drawer" id="${mid}">${toScript(i.more)}</div>` : ''}
+              </div>`;
+            }).join('')}
           </div>
         </div>
       `).join('');
@@ -10597,8 +11434,13 @@
         <div class="b7-card">
           <div class="b7-card-head">
             <div>
-              <span style="font-family:var(--font-kaiti); font-size:2rem; font-weight:900; color:var(--mint-green);">${toScript(r.rad)}</span>
-              <span style="font-size:0.84rem; font-weight:800; color:var(--ink-sub); margin-left:6px;">${toScript(r.meaning)}</span>
+              <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-family:var(--font-kaiti); font-size:2rem; font-weight:900; color:var(--mint-green); white-space:nowrap;">${toScript(r.rad)}</span>
+              <div style="text-align:left; line-height:1.25;">
+                <div style="font-size:0.86rem; font-weight:800; color:var(--ink-main);">${toScript(r.meaning)}</div>
+                <div style="font-size:0.78rem; font-weight:700; color:#059669;">${r.en || ''}</div>
+              </div>
+            </div>
             </div>
           </div>
           <div class="b7-rad-chips">
@@ -10618,8 +11460,18 @@
           <div class="b7-fam-list">
             ${h.items.map(i => `
               <div class="b7-fam-item" onclick="openB7Trace('${i.c}'); speak('${i.c}，${i.w}', 0.8);">
-                <span class="b7-fam-char">${toScript(i.c)}</span>
-                <span class="b7-fam-words">${toScript(i.w)}</span>
+                <div class="b7-fam-left">
+                  <span class="b7-fam-char">${toScript(i.c)}</span>
+                  <div class="b7-fam-meta">
+                    <span class="b7-fam-anchor" style="font-size:0.84rem; color:#5B21B6;">${i.e || ''} ${i.en || ''}</span>
+                  </div>
+                </div>
+                <div class="b7-fam-right">
+                  <div>
+                    <div class="b7-fam-word-top">${toScript(i.w)}</div>
+                    <div class="b7-fam-word-en">${i.wen || ''}</div>
+                  </div>
+                </div>
               </div>
             `).join('')}
           </div>
@@ -10636,20 +11488,361 @@
           </div>
           ${p.readings.map(r => `
             <div class="b7-poly-row" onclick="speak('${r.w}', 0.8)">
-              <span style="color:#B45309; font-weight:900;">${r.p}</span>
-              <span style="color:#334155;">${toScript(r.w)}</span>
+              <div class="b7-poly-left">
+                <span style="font-size:1.15rem;">${r.e || ''}</span>
+                <div>
+                  <div class="b7-poly-py">${r.p}</div>
+                  <div class="b7-poly-en">${r.en || ''}</div>
+                </div>
+              </div>
+              <div class="b7-poly-right">
+                <div class="b7-poly-word">${toScript(r.w)}</div>
+                <div class="b7-fam-word-en">${r.wen || ''}</div>
+              </div>
             </div>
           `).join('')}
         </div>
       `).join('');
     }
 
-    function renderB7Idioms() {
-      const q = (document.getElementById('b7-search-idiom').value || '').trim();
-      const list = B7_IDIOMS.filter(id => !q || id.includes(q));
-      document.getElementById('b7-idioms-grid').innerHTML = list.map(id => `
-        <button class="b7-idiom-pill" onclick="speak('${id}', 0.8)">${toScript(id)}</button>
+    
+    // 第七册互动小游戏：同音字挑错 & 部首配对
+    const B7_HOMO_QUIZ = [
+      { right: '河水', wrong: ['盒水', '荷水', '和水'], en: 'river water', zh: '与水有关，用三点水“河”' },
+      { right: '荷花', wrong: ['和花', '河花', '盒花'], en: 'lotus flower', zh: '植物花草，用草字头“荷”' },
+      { right: '盒子', wrong: ['河子', '和子', '荷子'], en: 'box', zh: '容器器皿，用皿字底“盒”' },
+      { right: '被子', wrong: ['背子', '贝子', '备子'], en: 'quilt / blanket', zh: '衣被盖在身上，用衣字旁“被”' },
+      { right: '准备', wrong: ['准被', '准背', '准贝'], en: 'prepare', zh: '准备好，用“备”' },
+      { right: '梅花', wrong: ['没花', '眉花'], en: 'plum blossom', zh: '树木开花，用木字旁“梅”' },
+      { right: '眉毛', wrong: ['没毛', '梅毛'], en: 'eyebrow', zh: '眼睛上方，用“眉”' },
+      { right: '清水', wrong: ['青水', '轻水'], en: 'clear water', zh: '水很清澈，用三点水“清”' },
+      { right: '青草', wrong: ['清草', '轻草'], en: 'green grass', zh: '颜色青绿，用“青”' },
+      { right: '骑马', wrong: ['奇马', '其马'], en: 'ride a horse', zh: '骑在马上，用马字旁“骑”' },
+      { right: '奇怪', wrong: ['骑怪', '其怪'], en: 'strange', zh: '不可思议，用“奇”' },
+      { right: '胡子', wrong: ['湖子', '狐子'], en: 'beard / mustache', zh: '脸上的胡须，用“胡”' },
+      { right: '湖水', wrong: ['胡水', '狐水'], en: 'lake water', zh: '大湖里的水，用三点水“湖”' },
+      { right: '坐好', wrong: ['做好', '座好'], en: 'sit well', zh: '人坐在土上，用“坐”' },
+      { right: '做饭', wrong: ['坐饭', '座饭'], en: 'cook meal', zh: '动手去做，用“做”' },
+      { right: '一座山', wrong: ['一坐山', '一做山'], en: 'one mountain', zh: '高大的山，用量词“座”' },
+      { right: '篮球', wrong: ['蓝球'], en: 'basketball', zh: '以前用竹篮接球，用竹字头“篮”' },
+      { right: '蓝天', wrong: ['篮天'], en: 'blue sky', zh: '蓝色天空，用草字头“蓝”' },
+      { right: '再见', wrong: ['在见'], en: 'goodbye', zh: '再次相见，用“再”' },
+      { right: '在家', wrong: ['再家'], en: 'at home', zh: '在家里，用“在”' },
+      { right: '桃花', wrong: ['逃花'], en: 'peach blossom', zh: '桃树开花，用木字旁“桃”' },
+      { right: '逃跑', wrong: ['桃跑'], en: 'run away', zh: '快步跑开，用走之底“逃”' },
+      { right: '声音', wrong: ['生音'], en: 'sound / voice', zh: '听到的声音，用“声”' },
+      { right: '生日', wrong: ['声日'], en: 'birthday', zh: '出生之日，用“生”' }
+    ];
+
+    let b7HomoCurr = null;
+    let b7RadCurr = null;
+
+    function setB7GameMode(mode) {
+      document.getElementById('b7-game-homo').style.display = mode === 'homo' ? 'block' : 'none';
+      document.getElementById('b7-game-rad').style.display = mode === 'rad' ? 'block' : 'none';
+      if (mode === 'homo') nextB7HomoRound();
+      else nextB7RadRound();
+    }
+
+    function nextB7HomoRound() {
+      const isZh = state.lang === 'zh';
+      b7HomoCurr = B7_HOMO_QUIZ[Math.floor(Math.random() * B7_HOMO_QUIZ.length)];
+      const picks = shuffle([b7HomoCurr.right, ...shuffle(b7HomoCurr.wrong).slice(0, 3)]);
+      document.getElementById('b7-homo-title').textContent = isZh ? toScript('🤪 哪一个是正确的词组？') : '🤪 Which phrase is spelled right?';
+      document.getElementById('b7-homo-sub').textContent = isZh ? toScript('看清部首和意思，别被同音字骗到哦！') : "Check the radical — don't fall for the funny homophone!";
+      document.getElementById('b7-homo-hint').textContent = isZh ? toScript(`意思提示：${b7HomoCurr.zh}`) : `Meaning: "${b7HomoCurr.en}"`;
+      document.getElementById('b7-homo-fb').textContent = '';
+      document.getElementById('b7-homo-next').textContent = isZh ? toScript('🔄 下一题') : '🔄 Next';
+      document.getElementById('b7-homo-opts').innerHTML = picks.map(w => `
+        <button class="b7-opt-btn" onclick="checkB7Homo(this, '${w}')">
+          <span>${renderRubyText(w)}</span>
+        </button>
       `).join('');
+      speak(b7HomoCurr.right, 0.8);
+    }
+
+    function checkB7Homo(btn, w) {
+      const isZh = state.lang === 'zh';
+      const fb = document.getElementById('b7-homo-fb');
+      if (w === b7HomoCurr.right) {
+        btn.classList.add('correct');
+        playCelebrate();
+        addFlower(1);
+        fb.style.color = '#059669';
+        fb.textContent = isZh ? toScript(`✅ 答对啦！${b7HomoCurr.right}（${b7HomoCurr.zh}）`) : `✅ Correct! "${b7HomoCurr.right}" = ${b7HomoCurr.en}`;
+        speak(b7HomoCurr.right, 0.85);
+      } else {
+        btn.classList.add('wrong');
+        playErrorTone();
+        fb.style.color = '#E11D48';
+        fb.textContent = isZh ? toScript(`😄 哈哈，写成“${w}”就闹笑话啦，再试一次！`) : `😄 Oops, "${w}" looks funny! Try again!`;
+        setTimeout(() => btn.classList.remove('wrong'), 550);
+      }
+    }
+
+    function nextB7RadRound() {
+      const isZh = state.lang === 'zh';
+      const pool = B7_RADICALS.filter(r => r.chars.length >= 2);
+      const targetRad = pool[Math.floor(Math.random() * pool.length)];
+      const rightChar = targetRad.chars[Math.floor(Math.random() * targetRad.chars.length)];
+      const otherChars = shuffle(pool.filter(r => r.rad !== targetRad.rad).flatMap(r => r.chars)).slice(0, 3);
+      const opts = shuffle([rightChar, ...otherChars]);
+      b7RadCurr = { rad: targetRad.rad, right: rightChar, meaning: targetRad.meaning };
+
+      document.getElementById('b7-rad-title').textContent = isZh ? toScript('🧱 找到属于这个部首的汉字！') : '🧱 Find the character with this radical!';
+      document.getElementById('b7-rad-sub').textContent = isZh ? toScript('看看偏旁代表的含义，选出正确的好朋友') : 'Match the radical to its character friend';
+      document.getElementById('b7-rad-target').textContent = toScript(targetRad.rad);
+      document.getElementById('b7-rad-meaning').textContent = isZh ? `${toScript(targetRad.meaning)} · ${targetRad.en || ''}` : (targetRad.en || targetRad.meaning);
+      document.getElementById('b7-rad-fb').textContent = '';
+      document.getElementById('b7-rad-next').textContent = isZh ? toScript('🔄 下一题') : '🔄 Next';
+      document.getElementById('b7-rad-opts').innerHTML = opts.map(ch => `
+        <button class="b7-opt-btn" onclick="checkB7Rad(this, '${ch}')">
+          <span>${renderRubyText(ch)}</span>
+        </button>
+      `).join('');
+    }
+
+    function checkB7Rad(btn, ch) {
+      const isZh = state.lang === 'zh';
+      const fb = document.getElementById('b7-rad-fb');
+      if (ch === b7RadCurr.right) {
+        btn.classList.add('correct');
+        playCelebrate();
+        addFlower(1);
+        fb.style.color = '#059669';
+        fb.textContent = isZh ? toScript(`✅ 太棒啦！【${ch}】就是 ${b7RadCurr.rad} 部首的好朋友！`) : `✅ Awesome! 【${ch}】 belongs to radical ${b7RadCurr.rad}!`;
+        speak(ch, 0.8);
+      } else {
+        btn.classList.add('wrong');
+        playErrorTone();
+        fb.style.color = '#E11D48';
+        fb.textContent = isZh ? toScript(`再仔细看看【${ch}】的偏旁哦！`) : `Look closely at 【${ch}】's radical!`;
+        setTimeout(() => btn.classList.remove('wrong'), 550);
+      }
+    }
+
+    const B7_CORE_IDIOMS = {"春暖花开": {"e": "🌸", "en": "warm spring, flowers bloom", "zh": "春天温暖，百花盛开"}, "冰天雪地": {"e": "❄️", "en": "world of ice and snow", "zh": "到处都是冰和雪，非常冷"}, "人山人海": {"e": "👥", "en": "huge crowd of people", "zh": "人非常多，像山和海一样"}, "眉开眼笑": {"e": "😄", "en": "beaming with joy", "zh": "高兴得眼睛和眉毛都笑开了"}, "有头有尾": {"e": "🏁", "en": "finish what you start", "zh": "做事有开始也有结尾"}, "有头无尾": {"e": "🫙", "en": "start well, leave unfinished", "zh": "只做了开头，没有坚持到最后"}, "一五一十": {"e": "🔢", "en": "in full detail (step by step)", "zh": "一件一件、清清楚楚地说出来"}, "十全十美": {"e": "💯", "en": "perfect in every way", "zh": "样样都非常好，没有缺点"}, "七上八下": {"e": "💓", "en": "nervous / unsettled", "zh": "心里慌慌的，很不平静"}, "七手八脚": {"e": "🙌", "en": "everyone pitching in busily", "zh": "大家一起忙忙碌碌地动手"}, "四面八方": {"e": "🧭", "en": "from all directions", "zh": "各个方向、到处"}, "五花八门": {"e": "🎨", "en": "a wide variety", "zh": "花样很多，什么都有"}, "好山好水": {"e": "🏞️", "en": "beautiful scenery", "zh": "风景非常美"}, "花红柳绿": {"e": "🌺", "en": "colorful spring scenery", "zh": "花儿红、柳树绿，春天很美"}, "花好月圆": {"e": "🌕", "en": "blissful and complete", "zh": "非常圆满幸福（常用于祝福）"}, "光明正大": {"e": "☀️", "en": "open and honest", "zh": "做事坦坦荡荡、不偷偷摸摸"}, "黑白分明": {"e": "⚖️", "en": "crystal clear (right vs wrong)", "zh": "对和错非常清楚"}, "自得其乐": {"e": "🥳", "en": "enjoying oneself", "zh": "自己玩得很开心"}, "自高自大": {"e": "🦚", "en": "arrogant / stuck-up", "zh": "觉得自己最厉害，看不起别人"}, "自以为是": {"e": "🙄", "en": "think one is always right", "zh": "总觉得自己一定是对的"}, "大吃大喝": {"e": "🍔", "en": "eat and drink excessively", "zh": "毫无节制地吃喝"}, "大哭大叫": {"e": "😭", "en": "cry and shout loudly", "zh": "又哭又叫，声音很大"}, "大手大脚": {"e": "💸", "en": "spend money carelessly", "zh": "花钱不节约"}, "小手小脚": {"e": "🤏", "en": "timid / overly cautious", "zh": "做事胆子小，放不开"}, "开门见山": {"e": "🚪", "en": "get straight to the point", "zh": "说话直接进入重点"}, "白日做梦": {"e": "💭", "en": "daydreaming", "zh": "大白天做不切实际的梦"}, "胡说八道": {"e": "🤪", "en": "talking nonsense", "zh": "没有根据地乱说话"}, "目中无人": {"e": "😎", "en": "look down on others", "zh": "骄傲，不把别人放在眼里"}, "心平气和": {"e": "🧘", "en": "calm and peaceful", "zh": "心情平静，不生气"}, "心直口快": {"e": "🗣️", "en": "honest and outspoken", "zh": "想到什么就直接说出来"}, "心明眼亮": {"e": "💡", "en": "sharp and clear-minded", "zh": "看问题非常清楚明白"}, "一目了然": {"e": "👀", "en": "clear at a glance", "zh": "看一眼就全明白了"}, "半途而废": {"e": "🛑", "en": "give up halfway", "zh": "做到一半就放弃了"}, "水落石出": {"e": "🔍", "en": "the truth comes out", "zh": "事情的真相终于弄清楚了"}, "谢天谢地": {"e": "🙏", "en": "thank goodness!", "zh": "表达庆幸和感谢"}, "天南地北": {"e": "🗺️", "en": "far apart / everywhere", "zh": "距离非常远，或者各地"}, "天下第一": {"e": "🏆", "en": "number one in the world", "zh": "世界上最厉害、最好的"}, "远走高飞": {"e": "🦅", "en": "fly far away", "zh": "离开这里去很远的地方"}, "游山玩水": {"e": "⛰️", "en": "travel & enjoy nature", "zh": "到处去山水风景美的地方玩"}, "风风火火": {"e": "🔥", "en": "energetic and rushed", "zh": "做事很快、很有冲劲"}, "有气无力": {"e": "😮‍💨", "en": "weak and tired", "zh": "没有力气、很疲倦的样子"}, "不知所措": {"e": "😵", "en": "at a loss (don't know what to do)", "zh": "不知道该怎么办好"}, "一成不变": {"e": "🔁", "en": "unchanging", "zh": "一直一样，没有变化"}, "一毛不拔": {"e": "🪙", "en": "very stingy", "zh": "非常小气，不舍得花一点钱"}, "伸手不见五指": {"e": "🌑", "en": "pitch-dark", "zh": "非常黑，连自己的手指都看不见"}, "九牛二虎之力": {"e": "💪", "en": "tremendous effort", "zh": "非常非常大的力气"}, "两全其美": {"e": "✌️", "en": "best of both worlds", "zh": "两边都照顾得很好"}, "数一数二": {"e": "🥇", "en": "one of the very best", "zh": "非常优秀，排在前一二名"}, "说一不二": {"e": "☝️", "en": "keep one's word", "zh": "说到做到，不改口"}, "力不从心": {"e": "😓", "en": "willing but unable", "zh": "心里想做，但力气不够"}, "耳聪目明": {"e": "👂", "en": "sharp ears and eyes", "zh": "听得清、看得准，很机灵"}, "眼明手快": {"e": "⚡", "en": "quick-eyed and nimble", "zh": "眼睛看得快，手也动得快"}, "虎口拔牙": {"e": "🐯", "en": "extremely risky", "zh": "非常危险的事情"}, "点石成金": {"e": "✨", "en": "turn stone into gold", "zh": "把普通东西变得很宝贵"}, "青梅竹马": {"e": "👧", "en": "childhood sweethearts", "zh": "从小一起长大的好朋友"}, "后会有期": {"e": "👋", "en": "see you again someday", "zh": "以后还会再见面的"}};
+    let b7IdiomFilter = 'core';
+
+    function setB7IdiomFilter(mode) {
+      b7IdiomFilter = mode;
+      const btnCore = document.getElementById('b7-idiom-btn-core');
+      const btnAll = document.getElementById('b7-idiom-btn-all');
+      if (btnCore) btnCore.className = 'tool-pill' + (mode === 'core' ? ' active-amber' : '');
+      if (btnAll) btnAll.className = 'tool-pill' + (mode === 'all' ? ' active-sky' : '');
+      renderB7Idioms();
+    }
+
+    function renderB7Idioms() {
+      const q = (document.getElementById('b7-search-idiom').value || '').trim().toLowerCase();
+      const btnCore = document.getElementById('b7-idiom-btn-core');
+      const btnAll = document.getElementById('b7-idiom-btn-all');
+      if (btnCore) btnCore.textContent = state.lang === 'zh' ? toScript('⭐ 精选高频成语 (56)') : '⭐ Core Idioms (56)';
+      if (btnAll) btnAll.textContent = state.lang === 'zh' ? toScript('📜 全部成语 (176)') : '📜 All Idioms (176)';
+
+      const list = B7_IDIOMS.filter(id => {
+        const info = B7_CORE_IDIOMS[id];
+        if (b7IdiomFilter === 'core' && !info) return false;
+        if (!q) return true;
+        return id.includes(q) || (info && ((info.en || '').toLowerCase().includes(q) || (info.zh || '').includes(q)));
+      });
+
+      document.getElementById('b7-idioms-grid').innerHTML = list.map(id => {
+        const info = B7_CORE_IDIOMS[id];
+        if (info) {
+          return `<button class="b7-idiom-pill core" onclick="speak('${id}', 0.8)">
+            <div class="b7-idiom-chars">${renderRubyText(id)}</div>
+            <div class="b7-idiom-en">${info.e} ${info.en}</div>
+            ${state.lang === 'zh' ? `<div class="b7-idiom-zh">${toScript(info.zh)}</div>` : ''}
+          </button>`;
+        }
+        return `<button class="b7-idiom-pill" onclick="speak('${id}', 0.8)">
+          <div class="b7-idiom-chars">${renderRubyText(id)}</div>
+        </button>`;
+      }).join('');
+    }
+
+
+    /* ==========================================================================
+       🧒 Kids Starter 儿童启蒙专区 (4 Groups · 36 Core Hanzi)
+       ========================================================================== */
+    const KIDS_GROUPS = [{"id": "nature", "en": "🌞 Nature (15)", "zh": "🌞 自然象形 (15)", "items": [{"c": "日", "p": "rì", "e": "☀️", "en": "sun", "tipZh": "像圆圆的太阳", "tipEn": "looks like the sun"}, {"c": "月", "p": "yuè", "e": "🌙", "en": "moon", "tipZh": "像弯弯的月亮", "tipEn": "looks like a crescent moon"}, {"c": "星", "p": "xīng", "e": "⭐", "en": "star", "tipZh": "天上亮晶晶的星星", "tipEn": "bright star in the sky"}, {"c": "云", "p": "yún", "e": "☁️", "en": "cloud", "tipZh": "天上飘的白云", "tipEn": "floating white cloud"}, {"c": "风", "p": "fēng", "e": "🌬️", "en": "wind", "tipZh": "呼呼吹的风", "tipEn": "blowing wind"}, {"c": "雨", "p": "yǔ", "e": "🌧️", "en": "rain", "tipZh": "窗外落下的雨点", "tipEn": "falling raindrops"}, {"c": "雪", "p": "xuě", "e": "❄️", "en": "snow", "tipZh": "冬天白白的雪花", "tipEn": "winter white snow"}, {"c": "水", "p": "shuǐ", "e": "💧", "en": "water", "tipZh": "流动的溪水", "tipEn": "flowing stream water"}, {"c": "火", "p": "huǒ", "e": "🔥", "en": "fire", "tipZh": "跳跃的小火苗", "tipEn": "jumping flames"}, {"c": "山", "p": "shān", "e": "⛰️", "en": "mountain", "tipZh": "像三座小山峰", "tipEn": "three mountain peaks"}, {"c": "石", "p": "shí", "e": "🪨", "en": "stone", "tipZh": "山崖下的石头", "tipEn": "rock under a cliff"}, {"c": "土", "p": "tǔ", "e": "🟤", "en": "soil", "tipZh": "地上的泥土", "tipEn": "earth and soil"}, {"c": "木", "p": "mù", "e": "🪵", "en": "wood / tree", "tipZh": "像一棵小树干", "tipEn": "looks like a tree"}, {"c": "花", "p": "huā", "e": "🌸", "en": "flower", "tipZh": "草字头开出花朵", "tipEn": "grass radical + bloom"}, {"c": "草", "p": "cǎo", "e": "🌱", "en": "grass", "tipZh": "绿油油的小草", "tipEn": "green little grass"}]}, {"id": "body", "en": "🙋 Body & Actions (15)", "zh": "🙋 身体与动作 (15)", "items": [{"c": "人", "p": "rén", "e": "🚶", "en": "person", "tipZh": "两条腿在走路", "tipEn": "two walking legs"}, {"c": "头", "p": "tóu", "e": "👶", "en": "head", "tipZh": "大大的脑袋", "tipEn": "head on top"}, {"c": "口", "p": "kǒu", "e": "👄", "en": "mouth", "tipZh": "张开嘴巴方方的", "tipEn": "open square mouth"}, {"c": "目", "p": "mù", "e": "👁️", "en": "eye", "tipZh": "竖起来的眼睛", "tipEn": "vertical eye"}, {"c": "耳", "p": "ěr", "e": "👂", "en": "ear", "tipZh": "像一只小耳朵", "tipEn": "looks like an ear"}, {"c": "鼻", "p": "bí", "e": "👃", "en": "nose", "tipZh": "脸中间的鼻子", "tipEn": "nose in the middle"}, {"c": "牙", "p": "yá", "e": "🦷", "en": "tooth", "tipZh": "白白的牙齿", "tipEn": "white little teeth"}, {"c": "手", "p": "shǒu", "e": "✋", "en": "hand", "tipZh": "伸出小手拍一拍", "tipEn": "waving hand"}, {"c": "足", "p": "zú", "e": "🦶", "en": "foot", "tipZh": "走路的小脚丫", "tipEn": "foot for walking"}, {"c": "大", "p": "dà", "e": "🙆", "en": "big", "tipZh": "张开双臂说好大", "tipEn": "arms stretched wide"}, {"c": "小", "p": "xiǎo", "e": "🐥", "en": "small", "tipZh": "收起小手小小的", "tipEn": "arms tucked in small"}, {"c": "多", "p": "duō", "e": "✨", "en": "many", "tipZh": "两个夕叠一起很多", "tipEn": "lots of things"}, {"c": "少", "p": "shǎo", "e": "🤏", "en": "few", "tipZh": "比一比有点少", "tipEn": "just a little bit"}, {"c": "哭", "p": "kū", "e": "😭", "en": "cry", "tipZh": "两只眼睛流眼泪", "tipEn": "two eyes and a tear"}, {"c": "笑", "p": "xiào", "e": "😄", "en": "smile", "tipZh": "眯起眼睛开心笑", "tipEn": "happy smiling face"}]}, {"id": "num", "en": "🔢 Numbers & Dir (15)", "zh": "🔢 数字与方位 (15)", "items": [{"c": "一", "p": "yī", "e": "1️⃣", "en": "one", "tipZh": "一根小手指", "tipEn": "one single line"}, {"c": "二", "p": "èr", "e": "2️⃣", "en": "two", "tipZh": "两根横线并排", "tipEn": "two lines"}, {"c": "三", "p": "sān", "e": "3️⃣", "en": "three", "tipZh": "三条横线叠一起", "tipEn": "three lines"}, {"c": "四", "p": "sì", "e": "4️⃣", "en": "four", "tipZh": "方框里面藏撇竖", "tipEn": "box with two inside"}, {"c": "五", "p": "wǔ", "e": "5️⃣", "en": "five", "tipZh": "一只手五根手指", "tipEn": "five fingers on a hand"}, {"c": "六", "p": "liù", "e": "6️⃣", "en": "six", "tipZh": "一点一横下面开", "tipEn": "number six"}, {"c": "七", "p": "qī", "e": "7️⃣", "en": "seven", "tipZh": "一横竖弯钩是七", "tipEn": "number seven"}, {"c": "八", "p": "bā", "e": "8️⃣", "en": "eight", "tipZh": "一撇一捺分开站", "tipEn": "number eight"}, {"c": "九", "p": "jiǔ", "e": "9️⃣", "en": "nine", "tipZh": "弯弯的像九", "tipEn": "number nine"}, {"c": "十", "p": "shí", "e": "🔟", "en": "ten", "tipZh": "一横一竖正交叉", "tipEn": "a simple cross"}, {"c": "上", "p": "shàng", "e": "⬆️", "en": "up", "tipZh": "箭头朝上指", "tipEn": "standing above line"}, {"c": "下", "p": "xià", "e": "⬇️", "en": "down", "tipZh": "箭头朝下指", "tipEn": "hanging below line"}, {"c": "左", "p": "zuǒ", "e": "⬅️", "en": "left", "tipZh": "左边是左手", "tipEn": "left side"}, {"c": "右", "p": "yòu", "e": "➡️", "en": "right", "tipZh": "右边是右手", "tipEn": "right side"}, {"c": "中", "p": "zhōng", "e": "🎯", "en": "middle", "tipZh": "一竖穿过正中间", "tipEn": "line through the center"}]}, {"id": "family", "en": "👨‍👩‍👧 Family & Animals (15)", "zh": "👨‍👩‍👧 家人与动物 (15)", "items": [{"c": "爸", "p": "bà", "e": "👨", "en": "dad", "tipZh": "亲爱的爸爸", "tipEn": "father / dad"}, {"c": "妈", "p": "mā", "e": "👩", "en": "mom", "tipZh": "女字旁是妈妈", "tipEn": "woman radical + ma"}, {"c": "爷", "p": "yé", "e": "👴", "en": "grandpa", "tipZh": "慈祥的老爷爷", "tipEn": "grandfather"}, {"c": "奶", "p": "nǎi", "e": "👵", "en": "grandma", "tipZh": "笑眯眯的奶奶", "tipEn": "grandmother"}, {"c": "哥", "p": "gē", "e": "👦", "en": "big brother", "tipZh": "比我大的哥哥", "tipEn": "older brother"}, {"c": "姐", "p": "jiě", "e": "👧", "en": "big sister", "tipZh": "照顾我的姐姐", "tipEn": "older sister"}, {"c": "我", "p": "wǒ", "e": "🙋", "en": "I / me", "tipZh": "指指自己就是我", "tipEn": "pointing to myself"}, {"c": "你", "p": "nǐ", "e": "👉", "en": "you", "tipZh": "指指对面就是你", "tipEn": "pointing to you"}, {"c": "牛", "p": "niú", "e": "🐂", "en": "cow", "tipZh": "头上有两只牛角", "tipEn": "cow with horns"}, {"c": "羊", "p": "yáng", "e": "🐑", "en": "sheep", "tipZh": "弯弯羊角咩咩叫", "tipEn": "sheep with horns"}, {"c": "马", "p": "mǎ", "e": "🐴", "en": "horse", "tipZh": "昂首奔跑的大马", "tipEn": "running horse"}, {"c": "猫", "p": "māo", "e": "🐱", "en": "cat", "tipZh": "喵喵叫的小花猫", "tipEn": "cute little kitten"}, {"c": "狗", "p": "gǒu", "e": "🐶", "en": "dog", "tipZh": "汪汪叫的小花狗", "tipEn": "friendly puppy"}, {"c": "鱼", "p": "yú", "e": "🐟", "en": "fish", "tipZh": "在水里游的小鱼", "tipEn": "swimming fish"}, {"c": "鸟", "p": "niǎo", "e": "🐦", "en": "bird", "tipZh": "天上飞的小鸟", "tipEn": "flying little bird"}]}, {"id": "daily", "en": "🍚 Daily & Play (15)", "zh": "🍚 吃喝玩乐 (15)", "items": [{"c": "吃", "p": "chī", "e": "🍚", "en": "eat", "tipZh": "张开小嘴吃东西", "tipEn": "mouth radical: eat"}, {"c": "喝", "p": "hē", "e": "🥤", "en": "drink", "tipZh": "口渴了要喝水", "tipEn": "mouth radical: drink"}, {"c": "玩", "p": "wán", "e": "🧸", "en": "play", "tipZh": "开心一起玩游戏", "tipEn": "play with toys"}, {"c": "跑", "p": "pǎo", "e": "🏃", "en": "run", "tipZh": "迈开小脚快快跑", "tipEn": "foot radical: run"}, {"c": "跳", "p": "tiào", "e": "🦘", "en": "jump", "tipZh": "像小兔子一样跳", "tipEn": "foot radical: jump"}, {"c": "走", "p": "zǒu", "e": "🚶", "en": "walk", "tipZh": "一步一步慢慢走", "tipEn": "walk step by step"}, {"c": "坐", "p": "zuò", "e": "🪑", "en": "sit", "tipZh": "两个人坐在土上", "tipEn": "sit down"}, {"c": "睡", "p": "shuì", "e": "😴", "en": "sleep", "tipZh": "闭上眼睛睡觉啦", "tipEn": "eye radical: sleep"}, {"c": "看", "p": "kàn", "e": "👀", "en": "look / read", "tipZh": "手搭凉棚往前看", "tipEn": "hand over eye: look"}, {"c": "听", "p": "tīng", "e": "👂", "en": "listen", "tipZh": "竖起耳朵认真听", "tipEn": "listen carefully"}, {"c": "说", "p": "shuō", "e": "💬", "en": "speak", "tipZh": "言字旁张嘴说话", "tipEn": "talk / speak"}, {"c": "唱", "p": "chàng", "e": "🎤", "en": "sing", "tipZh": "张大嘴巴唱儿歌", "tipEn": "mouth radical: sing"}, {"c": "画", "p": "huà", "e": "🎨", "en": "draw", "tipZh": "拿笔画漂亮图画", "tipEn": "draw a picture"}, {"c": "书", "p": "shū", "e": "📚", "en": "book", "tipZh": "翻开故事书来看", "tipEn": "storybook"}, {"c": "球", "p": "qiú", "e": "⚽", "en": "ball", "tipZh": "圆圆的皮球足球", "tipEn": "round ball"}]}, {"id": "colors", "en": "🎨 Colors & Feelings (15)", "zh": "🎨 颜色与表情 (15)", "items": [{"c": "红", "p": "hóng", "e": "🔴", "en": "red", "tipZh": "像红红的大苹果", "tipEn": "red like an apple"}, {"c": "黄", "p": "huáng", "e": "🟡", "en": "yellow", "tipZh": "像黄黄的小香蕉", "tipEn": "yellow like a banana"}, {"c": "蓝", "p": "lán", "e": "🔵", "en": "blue", "tipZh": "像蓝蓝的大天空", "tipEn": "blue like the sky"}, {"c": "绿", "p": "lǜ", "e": "🟢", "en": "green", "tipZh": "像绿绿的小树叶", "tipEn": "green like a leaf"}, {"c": "白", "p": "bái", "e": "⚪", "en": "white", "tipZh": "像白白的雪花", "tipEn": "white like snow"}, {"c": "黑", "p": "hēi", "e": "⚫", "en": "black", "tipZh": "像黑黑的夜晚", "tipEn": "black like night"}, {"c": "好", "p": "hǎo", "e": "👍", "en": "good", "tipZh": "竖起大拇指真好", "tipEn": "good / nice"}, {"c": "爱", "p": "ài", "e": "❤️", "en": "love", "tipZh": "心里面充满爱", "tipEn": "love"}, {"c": "家", "p": "jiā", "e": "🏠", "en": "home", "tipZh": "温暖的小房子", "tipEn": "sweet home"}, {"c": "乐", "p": "lè", "e": "🥳", "en": "happy", "tipZh": "快快乐乐真开心", "tipEn": "joyful / happy"}, {"c": "怕", "p": "pà", "e": "😨", "en": "scared", "tipZh": "竖心旁心里害怕", "tipEn": "afraid / scared"}, {"c": "冷", "p": "lěng", "e": "🥶", "en": "cold", "tipZh": "冬天天气好冷呀", "tipEn": "cold weather"}, {"c": "热", "p": "rè", "e": "🥵", "en": "hot", "tipZh": "夏天太阳好热呀", "tipEn": "hot weather"}, {"c": "甜", "p": "tián", "e": "🍬", "en": "sweet", "tipZh": "糖果吃起来真甜", "tipEn": "sweet like candy"}, {"c": "香", "p": "xiāng", "e": "🌸", "en": "yummy / fragrant", "tipZh": "花儿饭菜好香呀", "tipEn": "smells good"}]}];
+    const KIDS_WORD_SENT_DB = {"日": {"word": "日出", "wordPinyin": "rì chū", "wordEn": "sunrise", "sentence": "红红的太阳升起来。", "sentencePinyin": "hóng hóng de tài yáng shēng qǐ lái.", "sentenceEn": "The red sun rises up."}, "月": {"word": "月亮", "wordPinyin": "yuè liang", "wordEn": "moon", "sentence": "月亮弯弯像小船。", "sentencePinyin": "yuè liang wān wān xiàng xiǎo chuán.", "sentenceEn": "The moon is curved like a boat."}, "火": {"word": "大火", "wordPinyin": "dà huǒ", "wordEn": "big fire", "sentence": "小心！火很热。", "sentencePinyin": "xiǎo xīn! huǒ hěn rè.", "sentenceEn": "Be careful! Fire is hot."}, "水": {"word": "喝水", "wordPinyin": "hē shuǐ", "wordEn": "drink water", "sentence": "我爱喝水。", "sentencePinyin": "wǒ ài hē shuǐ.", "sentenceEn": "I love to drink water."}, "山": {"word": "大山", "wordPinyin": "dà shān", "wordEn": "big mountain", "sentence": "这里有一座大山。", "sentencePinyin": "zhè lǐ yǒu yī zuò dà shān.", "sentenceEn": "There is a big mountain here."}, "石": {"word": "石头", "wordPinyin": "shí tou", "wordEn": "stone", "sentence": "这是一块小石头。", "sentencePinyin": "zhè shì yī kuài xiǎo shí tou.", "sentenceEn": "This is a small stone."}, "木": {"word": "木头", "wordPinyin": "mù tou", "wordEn": "wood", "sentence": "小桌子是木头的。", "sentencePinyin": "xiǎo zhuō zi shì mù tou de.", "sentenceEn": "The little table is made of wood."}, "雨": {"word": "下雨", "wordPinyin": "xià yǔ", "wordEn": "raining", "sentence": "今天下雨啦！", "sentencePinyin": "jīn tiān xià yǔ la!", "sentenceEn": "It is raining today!"}, "花": {"word": "红花", "wordPinyin": "hóng huā", "wordEn": "red flower", "sentence": "这朵花真好看！", "sentencePinyin": "zhè duǒ huā zhēn hǎo kàn!", "sentenceEn": "This flower is so pretty!"}, "人": {"word": "好人", "wordPinyin": "hǎo rén", "wordEn": "good person", "sentence": "我爱家里每个人。", "sentencePinyin": "wǒ ài jiā lǐ měi gè rén.", "sentenceEn": "I love everyone in my family."}, "口": {"word": "大口", "wordPinyin": "dà kǒu", "wordEn": "big bite", "sentence": "张大口，吃苹果。", "sentencePinyin": "zhāng dà kǒu, chī píng guǒ.", "sentenceEn": "Open wide and eat an apple."}, "目": {"word": "耳目", "wordPinyin": "ěr mù", "wordEn": "ears & eyes", "sentence": "我有两只大眼睛。", "sentencePinyin": "wǒ yǒu liǎng zhī dà yǎn jing.", "sentenceEn": "I have two big eyes."}, "耳": {"word": "耳朵", "wordPinyin": "ěr duo", "wordEn": "ears", "sentence": "小兔有长耳朵。", "sentencePinyin": "xiǎo tù yǒu cháng ěr duo.", "sentenceEn": "The bunny has long ears."}, "手": {"word": "洗手", "wordPinyin": "xǐ shǒu", "wordEn": "wash hands", "sentence": "我们来洗手吧。", "sentencePinyin": "wǒ men lái xǐ shǒu ba.", "sentenceEn": "Let's wash our hands."}, "大": {"word": "很大", "wordPinyin": "hěn dà", "wordEn": "very big", "sentence": "大象很大。", "sentencePinyin": "dà xiàng hěn dà.", "sentenceEn": "The elephant is very big."}, "小": {"word": "很小", "wordPinyin": "hěn xiǎo", "wordEn": "very small", "sentence": "小猫很小。", "sentencePinyin": "xiǎo māo hěn xiǎo.", "sentenceEn": "The kitten is very small."}, "哭": {"word": "大哭", "wordPinyin": "dà kū", "wordEn": "cry loudly", "sentence": "宝宝不哭，笑一笑。", "sentencePinyin": "bǎo bao bù kū, xiào yī xiào.", "sentenceEn": "Don't cry, baby, give a smile."}, "笑": {"word": "大笑", "wordPinyin": "dà xiào", "wordEn": "big laugh", "sentence": "我开心得哈哈笑。", "sentencePinyin": "wǒ kāi xīn de hā hā xiào.", "sentenceEn": "I am so happy and laugh haha."}, "一": {"word": "一个", "wordPinyin": "yī gè", "wordEn": "one", "sentence": "我有一个苹果。", "sentencePinyin": "wǒ yǒu yī gè píng guǒ.", "sentenceEn": "I have one apple."}, "二": {"word": "二只", "wordPinyin": "èr zhī", "wordEn": "two", "sentence": "一二三，跳一跳。", "sentencePinyin": "yī èr sān, tiào yī tiào.", "sentenceEn": "One, two, three, jump!"}, "三": {"word": "三个", "wordPinyin": "sān gè", "wordEn": "three", "sentence": "我有三颗糖。", "sentencePinyin": "wǒ yǒu sān kē táng.", "sentenceEn": "I have three candies."}, "四": {"word": "四个", "wordPinyin": "sì gè", "wordEn": "four", "sentence": "小猫有四条腿。", "sentencePinyin": "xiǎo māo yǒu sì tiáo tuǐ.", "sentenceEn": "The cat has four legs."}, "五": {"word": "五岁", "wordPinyin": "wǔ suì", "wordEn": "five years old", "sentence": "我今年五岁啦！", "sentencePinyin": "wǒ jīn nián wǔ suì la!", "sentenceEn": "I am five years old!"}, "十": {"word": "十个", "wordPinyin": "shí gè", "wordEn": "ten", "sentence": "我有十根手指。", "sentencePinyin": "wǒ yǒu shí gēn shǒu zhǐ.", "sentenceEn": "I have ten fingers."}, "上": {"word": "上学", "wordPinyin": "shàng xué", "wordEn": "go to school", "sentence": "小鸟在树上。", "sentencePinyin": "xiǎo niǎo zài shù shàng.", "sentenceEn": "The bird is up in the tree."}, "下": {"word": "下来", "wordPinyin": "xià lái", "wordEn": "come down", "sentence": "小猫在树下。", "sentencePinyin": "xiǎo māo zài shù xià.", "sentenceEn": "The cat is under the tree."}, "中": {"word": "中间", "wordPinyin": "zhōng jiān", "wordEn": "middle", "sentence": "我站在中间。", "sentencePinyin": "wǒ zhàn zài zhōng jiān.", "sentenceEn": "I stand in the middle."}, "爸": {"word": "爸爸", "wordPinyin": "bà ba", "wordEn": "dad", "sentence": "我爱爸爸！", "sentencePinyin": "wǒ ài bà ba!", "sentenceEn": "I love Dad!"}, "妈": {"word": "妈妈", "wordPinyin": "mā ma", "wordEn": "mom", "sentence": "我爱妈妈！", "sentencePinyin": "wǒ ài mā ma!", "sentenceEn": "I love Mom!"}, "我": {"word": "我们", "wordPinyin": "wǒ men", "wordEn": "we / us", "sentence": "我是好孩子。", "sentencePinyin": "wǒ shì hǎo hái zi.", "sentenceEn": "I am a good kid."}, "牛": {"word": "牛奶", "wordPinyin": "niú nǎi", "wordEn": "milk", "sentence": "我每天喝牛奶。", "sentencePinyin": "wǒ měi tiān hē niú nǎi.", "sentenceEn": "I drink milk every day."}, "羊": {"word": "小羊", "wordPinyin": "xiǎo yáng", "wordEn": "little sheep", "sentence": "小羊爱吃草。", "sentencePinyin": "xiǎo yáng ài chī cǎo.", "sentenceEn": "The little sheep loves grass."}, "马": {"word": "小马", "wordPinyin": "xiǎo mǎ", "wordEn": "pony / horse", "sentence": "小马跑得快。", "sentencePinyin": "xiǎo mǎ pǎo de kuài.", "sentenceEn": "The pony runs fast."}, "猫": {"word": "小猫", "wordPinyin": "xiǎo māo", "wordEn": "kitten", "sentence": "小猫喵喵叫。", "sentencePinyin": "xiǎo māo miāo miāo jiào.", "sentenceEn": "The kitten says meow."}, "狗": {"word": "小狗", "wordPinyin": "xiǎo gǒu", "wordEn": "puppy", "sentence": "小狗汪汪叫。", "sentencePinyin": "xiǎo gǒu wāng wāng jiào.", "sentenceEn": "The puppy says woof."}, "鱼": {"word": "小鱼", "wordPinyin": "xiǎo yú", "wordEn": "little fish", "sentence": "小鱼在水里游。", "sentencePinyin": "xiǎo yú zài shuǐ lǐ yóu.", "sentenceEn": "The little fish swims in water."}, "吃": {"word": "吃饭", "wordPinyin": "chī fàn", "wordEn": "eat a meal", "sentence": "我爱吃苹果。", "sentencePinyin": "wǒ ài chī píng guǒ.", "sentenceEn": "I love to eat apples."}, "喝": {"word": "喝水", "wordPinyin": "hē shuǐ", "wordEn": "drink water", "sentence": "请喝一口水。", "sentencePinyin": "qǐng hē yī kǒu shuǐ.", "sentenceEn": "Please drink a sip of water."}, "玩": {"word": "好玩", "wordPinyin": "hǎo wán", "wordEn": "fun", "sentence": "我们一起玩吧！", "sentencePinyin": "wǒ men yī qǐ wán ba!", "sentenceEn": "Let's play together!"}, "跑": {"word": "快跑", "wordPinyin": "kuài pǎo", "wordEn": "run fast", "sentence": "小狗在草地跑。", "sentencePinyin": "xiǎo gǒu zài cǎo dì pǎo.", "sentenceEn": "The puppy runs on the grass."}, "跳": {"word": "跳高", "wordPinyin": "tiào gāo", "wordEn": "jump high", "sentence": "小兔蹦蹦跳。", "sentencePinyin": "xiǎo tù bèng bèng tiào.", "sentenceEn": "The bunny hops and jumps."}, "睡": {"word": "睡觉", "wordPinyin": "shuì jiào", "wordEn": "go to sleep", "sentence": "晚安，我要睡觉了。", "sentencePinyin": "wǎn ān, wǒ yào shuì jiào le.", "sentenceEn": "Good night, time to sleep."}, "看": {"word": "看书", "wordPinyin": "kàn shū", "wordEn": "read a book", "sentence": "我喜欢看书。", "sentencePinyin": "wǒ xǐ huan kàn shū.", "sentenceEn": "I like reading books."}, "听": {"word": "听歌", "wordPinyin": "tīng gē", "wordEn": "listen to music", "sentence": "我爱听儿歌。", "sentencePinyin": "wǒ ài tīng ér gē.", "sentenceEn": "I love listening to kids' songs."}, "唱": {"word": "唱歌", "wordPinyin": "chàng gē", "wordEn": "sing a song", "sentence": "我们一起唱歌！", "sentencePinyin": "wǒ men yī qǐ chàng gē!", "sentenceEn": "Let's sing together!"}, "红": {"word": "红色", "wordPinyin": "hóng sè", "wordEn": "red color", "sentence": "苹果是红色的。", "sentencePinyin": "píng guǒ shì hóng sè de.", "sentenceEn": "The apple is red."}, "黄": {"word": "黄色", "wordPinyin": "huáng sè", "wordEn": "yellow color", "sentence": "香蕉是黄色的。", "sentencePinyin": "xiāng jiāo shì huáng sè de.", "sentenceEn": "The banana is yellow."}, "蓝": {"word": "蓝色", "wordPinyin": "lán sè", "wordEn": "blue color", "sentence": "天空是蓝色的。", "sentencePinyin": "tiān kōng shì lán sè de.", "sentenceEn": "The sky is blue."}, "绿": {"word": "绿色", "wordPinyin": "lǜ sè", "wordEn": "green color", "sentence": "小草是绿色的。", "sentencePinyin": "xiǎo cǎo shì lǜ sè de.", "sentenceEn": "The grass is green."}, "白": {"word": "白色", "wordPinyin": "bái sè", "wordEn": "white color", "sentence": "雪花是白色的。", "sentencePinyin": "xuě huā shì bái sè de.", "sentenceEn": "Snowflakes are white."}, "黑": {"word": "黑色", "wordPinyin": "hēi sè", "wordEn": "black color", "sentence": "小猫是黑色的。", "sentencePinyin": "xiǎo māo shì hēi sè de.", "sentenceEn": "The kitten is black."}, "好": {"word": "你好", "wordPinyin": "nǐ hǎo", "wordEn": "hello", "sentence": "你好，我是你的好朋友！", "sentencePinyin": "nǐ hǎo, wǒ shì nǐ de hǎo péng you!", "sentenceEn": "Hello, I am your good friend!"}, "爱": {"word": "爱心", "wordPinyin": "ài xīn", "wordEn": "love", "sentence": "我爱我的家！", "sentencePinyin": "wǒ ài wǒ de jiā!", "sentenceEn": "I love my home!"}, "家": {"word": "回家", "wordPinyin": "huí jiā", "wordEn": "go home", "sentence": "我开心地回家啦！", "sentencePinyin": "wǒ kāi xīn de huí jiā la!", "sentenceEn": "I happily go home!"}, "星": {"word": "星星", "wordPinyin": "xīng xing", "wordEn": "stars", "sentence": "天上有好多星星。", "sentencePinyin": "tiān shàng yǒu hǎo duō xīng xing.", "sentenceEn": "There are many stars in the sky."}, "云": {"word": "白云", "wordPinyin": "bái yún", "wordEn": "white cloud", "sentence": "天上有一朵白云。", "sentencePinyin": "tiān shàng yǒu yī duǒ bái yún.", "sentenceEn": "There is a white cloud in the sky."}, "风": {"word": "大风", "wordPinyin": "dà fēng", "wordEn": "big wind", "sentence": "今天刮大风啦。", "sentencePinyin": "jīn tiān guā dà fēng la.", "sentenceEn": "It is very windy today."}, "雪": {"word": "雪花", "wordPinyin": "xuě huā", "wordEn": "snowflake", "sentence": "冬天下雪啦！", "sentencePinyin": "dōng tiān xià xuě la!", "sentenceEn": "It is snowing in winter!"}, "土": {"word": "泥土", "wordPinyin": "ní tǔ", "wordEn": "soil", "sentence": "小花长在土里。", "sentencePinyin": "xiǎo huā zhǎng zài tǔ lǐ.", "sentenceEn": "The little flower grows in the soil."}, "草": {"word": "小草", "wordPinyin": "xiǎo cǎo", "wordEn": "grass", "sentence": "小草绿绿的。", "sentencePinyin": "xiǎo cǎo lǜ lǜ de.", "sentenceEn": "The little grass is green."}, "头": {"word": "头发", "wordPinyin": "tóu fa", "wordEn": "hair", "sentence": "这是我的头。", "sentencePinyin": "zhè shì wǒ de tóu.", "sentenceEn": "This is my head."}, "鼻": {"word": "鼻子", "wordPinyin": "bí zi", "wordEn": "nose", "sentence": "我有一个小鼻子。", "sentencePinyin": "wǒ yǒu yī gè xiǎo bí zi.", "sentenceEn": "I have a small nose."}, "牙": {"word": "刷牙", "wordPinyin": "shuā yá", "wordEn": "brush teeth", "sentence": "我每天都刷牙。", "sentencePinyin": "wǒ měi tiān dōu shuā yá.", "sentenceEn": "I brush my teeth every day."}, "足": {"word": "足球", "wordPinyin": "zú qiú", "wordEn": "soccer ball", "sentence": "我喜欢踢足球。", "sentencePinyin": "wǒ xǐ huan tī zú qiú.", "sentenceEn": "I like playing soccer."}, "多": {"word": "很多", "wordPinyin": "hěn duō", "wordEn": "many", "sentence": "我的玩具很多。", "sentencePinyin": "wǒ de wán jù hěn duō.", "sentenceEn": "I have many toys."}, "少": {"word": "多少", "wordPinyin": "duō shǎo", "wordEn": "how many", "sentence": "这里有几颗糖？", "sentencePinyin": "zhè lǐ yǒu jǐ kē táng?", "sentenceEn": "How many candies are here?"}, "六": {"word": "六个", "wordPinyin": "liù gè", "wordEn": "six", "sentence": "我有六只小鸭。", "sentencePinyin": "wǒ yǒu liù zhī xiǎo yā.", "sentenceEn": "I have six ducklings."}, "七": {"word": "七天", "wordPinyin": "qī tiān", "wordEn": "seven days", "sentence": "一星期有七天。", "sentencePinyin": "yī xīng qī yǒu qī tiān.", "sentenceEn": "A week has seven days."}, "八": {"word": "八个", "wordPinyin": "bā gè", "wordEn": "eight", "sentence": "树上有八只鸟。", "sentencePinyin": "shù shàng yǒu bā zhī niǎo.", "sentenceEn": "There are eight birds in the tree."}, "九": {"word": "九岁", "wordPinyin": "jiǔ suì", "wordEn": "nine years old", "sentence": "哥哥今年九岁。", "sentencePinyin": "gē ge jīn nián jiǔ suì.", "sentenceEn": "Big brother is nine."}, "左": {"word": "左手", "wordPinyin": "zuǒ shǒu", "wordEn": "left hand", "sentence": "举起你的左手。", "sentencePinyin": "jǔ qǐ nǐ de zuǒ shǒu.", "sentenceEn": "Raise your left hand."}, "右": {"word": "右手", "wordPinyin": "yòu shǒu", "wordEn": "right hand", "sentence": "举起你的右手。", "sentencePinyin": "jǔ qǐ nǐ de yòu shǒu.", "sentenceEn": "Raise your right hand."}, "爷": {"word": "爷爷", "wordPinyin": "yé ye", "wordEn": "grandpa", "sentence": "我爱爷爷。", "sentencePinyin": "wǒ ài yé ye.", "sentenceEn": "I love Grandpa."}, "奶": {"word": "奶奶", "wordPinyin": "nǎi nai", "wordEn": "grandma", "sentence": "我爱奶奶。", "sentencePinyin": "wǒ ài nǎi nai.", "sentenceEn": "I love Grandma."}, "哥": {"word": "哥哥", "wordPinyin": "gē ge", "wordEn": "big brother", "sentence": "哥哥和我一起玩。", "sentencePinyin": "gē ge hé wǒ yī qǐ wán.", "sentenceEn": "Big brother plays with me."}, "姐": {"word": "姐姐", "wordPinyin": "jiě jie", "wordEn": "big sister", "sentence": "姐姐给我读书。", "sentencePinyin": "jiě jie gěi wǒ dú shū.", "sentenceEn": "Big sister reads to me."}, "你": {"word": "你好", "wordPinyin": "nǐ hǎo", "wordEn": "hello", "sentence": "你好！我是你的朋友。", "sentencePinyin": "nǐ hǎo! wǒ shì nǐ de péng you.", "sentenceEn": "Hello! I am your friend."}, "鸟": {"word": "小鸟", "wordPinyin": "xiǎo niǎo", "wordEn": "little bird", "sentence": "小鸟在天上飞。", "sentencePinyin": "xiǎo niǎo zài tiān shàng fēi.", "sentenceEn": "The little bird flies in the sky."}, "走": {"word": "走路", "wordPinyin": "zǒu lù", "wordEn": "walk", "sentence": "我们一起走路吧。", "sentencePinyin": "wǒ men yī qǐ zǒu lù ba.", "sentenceEn": "Let's walk together."}, "坐": {"word": "坐下", "wordPinyin": "zuò xià", "wordEn": "sit down", "sentence": "请坐下听故事。", "sentencePinyin": "qǐng zuò xià tīng gù shi.", "sentenceEn": "Please sit down and listen."}, "说": {"word": "说话", "wordPinyin": "shuō huà", "wordEn": "speak", "sentence": "我会说中文。", "sentencePinyin": "wǒ huì shuō zhōng wén.", "sentenceEn": "I can speak Chinese."}, "画": {"word": "画画", "wordPinyin": "huà huà", "wordEn": "draw", "sentence": "我喜欢画画。", "sentencePinyin": "wǒ xǐ huan huà huà.", "sentenceEn": "I like drawing."}, "书": {"word": "看书", "wordPinyin": "kàn shū", "wordEn": "read a book", "sentence": "这是我的故事书。", "sentencePinyin": "zhè shì wǒ de gù shi shū.", "sentenceEn": "This is my storybook."}, "球": {"word": "气球", "wordPinyin": "qì qiú", "wordEn": "balloon", "sentence": "我有一个红气球。", "sentencePinyin": "wǒ yǒu yī gè hóng qì qiú.", "sentenceEn": "I have a red balloon."}, "乐": {"word": "快乐", "wordPinyin": "kuài lè", "wordEn": "happy", "sentence": "我今天很快乐！", "sentencePinyin": "wǒ jīn tiān hěn kuài lè!", "sentenceEn": "I am so happy today!"}, "怕": {"word": "不怕", "wordPinyin": "bù pà", "wordEn": "not scared", "sentence": "我是勇敢的孩子，不怕！", "sentencePinyin": "wǒ shì yǒng gǎn de hái zi, bù pà!", "sentenceEn": "I am brave, not scared!"}, "冷": {"word": "很冷", "wordPinyin": "hěn lěng", "wordEn": "very cold", "sentence": "冬天好冷呀。", "sentencePinyin": "dōng tiān hěn lěng ya.", "sentenceEn": "Winter is very cold."}, "热": {"word": "很热", "wordPinyin": "hěn rè", "wordEn": "very hot", "sentence": "夏天好热呀。", "sentencePinyin": "xià tiān hěn rè ya.", "sentenceEn": "Summer is very hot."}, "甜": {"word": "很甜", "wordPinyin": "hěn tián", "wordEn": "very sweet", "sentence": "西瓜真甜呀！", "sentencePinyin": "xī guā zhēn tián ya!", "sentenceEn": "The watermelon is so sweet!"}, "香": {"word": "好香", "wordPinyin": "hǎo xiāng", "wordEn": "yummy", "sentence": "妈妈做的饭好香！", "sentencePinyin": "mā ma zuò de fàn hǎo xiāng!", "sentenceEn": "Mom's food smells yummy!"}};
+
+    let kidsGroupIdx = 0;
+    let kidsMode = 'cards';
+    let kidsQuizTarget = null;
+
+    function setKidsGroup(idx) {
+      kidsGroupIdx = idx;
+      playBeep(560, 0.06);
+      renderKidsStarter();
+    }
+
+    function setKidsMode(m) {
+      kidsMode = m;
+      playBeep(580, 0.06);
+      renderKidsStarter();
+    }
+
+    function renderKidsStarter() {
+      const isZh = state.lang === 'zh';
+      const gBar = document.getElementById('kids-group-bar');
+      if (gBar) {
+        gBar.innerHTML = KIDS_GROUPS.map((g, i) => `
+          <button class="kids-grp-btn ${i === kidsGroupIdx ? 'active' : ''}" onclick="setKidsGroup(${i})">
+            ${isZh ? toScript(g.zh) : g.en}
+          </button>
+        `).join('');
+      }
+      const btnCards = document.getElementById('kids-mode-cards');
+      const btnRead = document.getElementById('kids-mode-reading');
+      const btnGrid = document.getElementById('kids-mode-grid');
+      const btnQuiz = document.getElementById('kids-mode-quiz');
+      if (btnCards) { btnCards.textContent = isZh ? toScript('🎨 1. 学汉字') : '🎨 1. Hanzi'; btnCards.className = 'tool-pill' + (kidsMode === 'cards' ? ' active-sky' : ''); }
+      if (btnRead) { btnRead.textContent = isZh ? toScript('📖 2. 读句子') : '📖 2. Reading'; btnRead.className = 'tool-pill' + (kidsMode === 'reading' ? ' active-purple' : ''); }
+      if (btnGrid) { btnGrid.textContent = isZh ? toScript('🔍 3. 专注力') : '🔍 3. Grid'; btnGrid.className = 'tool-pill' + (kidsMode === 'grid' ? ' active-amber' : ''); }
+      if (btnQuiz) { btnQuiz.textContent = isZh ? toScript('🎪 4. 玩游戏') : '🎪 4. Games'; btnQuiz.className = 'tool-pill' + (kidsMode === 'quiz' ? ' active-amber' : ''); }
+
+      document.getElementById('kids-cards-view').style.display = kidsMode === 'cards' ? 'block' : 'none';
+      document.getElementById('kids-reading-view').style.display = kidsMode === 'reading' ? 'block' : 'none';
+      document.getElementById('kids-grid-view').style.display = kidsMode === 'grid' ? 'block' : 'none';
+      document.getElementById('kids-quiz-view').style.display = kidsMode === 'quiz' ? 'block' : 'none';
+
+      const grp = KIDS_GROUPS[kidsGroupIdx];
+      if (kidsMode === 'cards') {
+        document.getElementById('kids-grid').innerHTML = grp.items.map(it => `
+          <div class="kids-card" onclick="speak('${it.c}', 0.72); openB7Trace('${it.c}');">
+            <div class="kids-emoji">${it.e}</div>
+            <div class="kids-py">${it.p}</div>
+            <div class="kids-char">${toScript(it.c)}</div>
+            <div class="kids-en">${it.en}</div>
+            <div class="kids-tip">${isZh ? toScript(it.tipZh) : it.tipEn}</div>
+          </div>
+        `).join('');
+      } else if (kidsMode === 'reading') {
+        const list = document.getElementById('kids-reading-list');
+        list.innerHTML = grp.items.map(it => {
+          const ws = KIDS_WORD_SENT_DB[it.c];
+          if (!ws) return '';
+          return `
+            <div class="db-sub-card" style="background:#FFF; border:2.5px solid #E2E8F0; border-radius:20px; padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <div style="font-size:1.15rem; font-weight:900; color:#065F46;">
+                  <span style="margin-right:6px;">${it.e}</span>
+                  <span style="font-family:var(--font-kaiti); font-size:1.6rem;">${toScript(ws.word)}</span>
+                  <span class="db-py-sub" style="margin-left:8px; color:#2563EB;">${ws.wordPinyin}</span>
+                </div>
+                <div style="font-family:var(--font-kaiti); font-size:1.4rem; font-weight:800; color:#1E293B; margin-top:4px;">${toScript(ws.sentence)}</div>
+                <div class="db-py-sub" style="color:#64748B;">${ws.sentencePinyin}</div>
+                <div style="font-size:0.84rem; font-weight:700; color:#475569; margin-top:2px;">${ws.sentenceEn}</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px; flex-shrink:0;">
+                <button class="mini-audio-btn slow" onclick="speak('${ws.sentence}', 0.55)">🐢</button>
+                <button class="mini-audio-btn" onclick="speak('${ws.sentence}', 0.85)">🔊</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else if (kidsMode === 'grid') {
+        document.getElementById('kids-focus-label').textContent = isZh ? toScript('🎯 找出：') : '🎯 Find:';
+        document.getElementById('kids-focus-found-lbl').textContent = isZh ? toScript('找到:') : 'Found:';
+        document.getElementById('kids-focus-next').textContent = isZh ? toScript('🔄 换一字') : '🔄 Next';
+        initKidsFocusGrid();
+      } else {
+        document.getElementById('kids-quiz-title').textContent = isZh ? toScript('👂 听一听，点出正确的汉字！') : '👂 Listen & Pick the Character!';
+        document.getElementById('kids-quiz-next').textContent = isZh ? toScript('🔄 下一题') : '🔄 Next';
+        nextKidsQuizRound();
+      }
+    }
+
+    let kidsFocusTarget = '';
+    let kidsFocusFound = 0;
+    let kidsFocusTotal = 0;
+
+    function initKidsFocusGrid() {
+      const grp = KIDS_GROUPS[kidsGroupIdx];
+      const chars = grp.items.map(x => x.c);
+      const target = chars[Math.floor(Math.random() * chars.length)];
+      kidsFocusTarget = target;
+      kidsFocusFound = 0;
+      const totalCells = 30;
+      const targetCount = 5 + Math.floor(Math.random() * 3);
+      kidsFocusTotal = targetCount;
+      const others = chars.filter(c => c !== target);
+      const cells = [];
+      for (let i = 0; i < targetCount; i++) cells.push(target);
+      for (let i = targetCount; i < totalCells; i++) cells.push(others[Math.floor(Math.random() * others.length)]);
+      const shuffled = shuffle(cells);
+      document.getElementById('kids-focus-target').textContent = toScript(target);
+      document.getElementById('kids-focus-found').textContent = '0';
+      document.getElementById('kids-focus-total').textContent = targetCount;
+      document.getElementById('kids-matrix-board').innerHTML = shuffled.map((ch, idx) => `
+        <button class="m-cell" id="kmc-${idx}" onclick="clickKidsMatrix(${idx}, '${ch}')">${toScript(ch)}</button>
+      `).join('');
+      setTimeout(() => speak(target, 0.72), 200);
+    }
+
+    function clickKidsMatrix(idx, ch) {
+      const btn = document.getElementById(`kmc-${idx}`);
+      if (!btn || btn.classList.contains('found')) return;
+      if (ch === kidsFocusTarget) {
+        btn.classList.add('found');
+        kidsFocusFound++;
+        document.getElementById('kids-focus-found').textContent = kidsFocusFound;
+        playBeep(680, 0.08);
+        if (kidsFocusFound >= kidsFocusTotal) {
+          addFlower(1);
+          playCelebrate();
+          setTimeout(() => initKidsFocusGrid(), 900);
+        }
+      } else {
+        btn.classList.add('miss');
+        playErrorTone();
+        setTimeout(() => btn.classList.remove('miss'), 350);
+      }
+    }
+
+    function speakKidsTarget(rate = 0.75) {
+      if (kidsQuizTarget) speak(kidsQuizTarget.c, rate);
+    }
+
+    function nextKidsQuizRound() {
+      const grp = KIDS_GROUPS[kidsGroupIdx];
+      const target = grp.items[Math.floor(Math.random() * grp.items.length)];
+      kidsQuizTarget = target;
+      const distractors = shuffle(grp.items.filter(x => x.c !== target.c)).slice(0, 3);
+      const opts = shuffle([target, ...distractors]);
+
+      document.getElementById('kids-quiz-clue').textContent = `${target.e}  ${target.en}`;
+      document.getElementById('kids-quiz-fb').textContent = '';
+      document.getElementById('kids-quiz-opts').innerHTML = opts.map(o => `
+        <button class="kids-quiz-opt" onclick="checkKidsQuiz(this, '${o.c}')">
+          <span class="kids-py">${o.p}</span>
+          <span class="kids-char" style="font-size:3.2rem;">${toScript(o.c)}</span>
+        </button>
+      `).join('');
+      setTimeout(() => speak(target.c, 0.75), 250);
+    }
+
+    function checkKidsQuiz(btn, chosen) {
+      const isZh = state.lang === 'zh';
+      if (chosen === kidsQuizTarget.c) {
+        btn.classList.add('correct');
+        addFlower(1);
+        playCelebrate();
+        document.getElementById('kids-quiz-fb').textContent = isZh
+          ? toScript(`🎉 答对啦！【${toScript(chosen)}】`)
+          : `🎉 Great job! 【${toScript(chosen)}】`;
+        speak(chosen, 0.8);
+      } else {
+        btn.classList.add('wrong');
+        playErrorTone();
+        document.getElementById('kids-quiz-fb').textContent = isZh
+          ? toScript('再试一次哦！')
+          : 'Try again!';
+        setTimeout(() => btn.classList.remove('wrong'), 450);
+      }
     }
 
     loadBookStorage(1);
